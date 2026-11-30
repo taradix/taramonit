@@ -4,8 +4,6 @@ import { OverallStatus } from './types'
 import StatusPage from './components/StatusPage'
 import backgroundImage from "./assets/taram.jpeg";
 
-const API_URL = import.meta.env.VITE_API_URL || 'https://status.taram.ca'
-
 function App() {
   const { t } = useTranslation()
   const [status, setStatus] = useState<OverallStatus | null>(null)
@@ -15,7 +13,7 @@ function App() {
 
   const fetchStatus = useCallback(async () => {
     try {
-      const response = await fetch(`${API_URL}/api/status`)
+      const response = await fetch('/api/status')
       if (!response.ok) {
         throw new Error(t('error.failedToFetch'))
       }

@@ -32,13 +32,8 @@ npm run dev
 
 The app will be available at http://localhost:3000
 
-### Environment Variables
-
-Create a `.env` file:
-
-```bash
-VITE_API_URL=http://localhost:8000
-```
+The dev server proxies `/api` to the API at http://localhost:8000, as nginx
+does in production.
 
 ## Building
 
