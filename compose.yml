@@ -37,7 +37,7 @@ services:
     restart: always
 
   api:
-    image: ghcr.io/taradix/taramonit-backend:${IMAGE_TAG:-latest}
+    image: ghcr.io/taradix/taramonit-backend:${IMAGE_TAG:-dev}
     depends_on:
       prometheus:
         condition: service_started
@@ -88,7 +88,7 @@ services:
     privileged: true
 
   frontend:
-    image: ghcr.io/taradix/taramonit-frontend:${IMAGE_TAG:-latest}
+    image: ghcr.io/taradix/taramonit-frontend:${IMAGE_TAG:-dev}
     networks:
       default:
         aliases:
