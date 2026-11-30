@@ -1,15 +1,10 @@
 # Development overrides on top of compose.test.yml: builds the images from
 # source and reloads the Python services on change. CI builds with it too.
-x-build-args: &python-build-args
-  PYTHON_VERSION: ${PYTHON_VERSION:-3.15.1}
 name: taramonit-test
 
 services:
   api:
-    build:
-      context: backend
-      args:
-        <<: *python-build-args
+    build: backend
     volumes:
       - ./backend/taramonit:/app/taramonit
     command: >

@@ -26,6 +26,11 @@
     {
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
+    },
+    {
+      "description": "The image's Python and the .python-version that uv and CI use move together.",
+      "matchDepNames": ["python"],
+      "groupName": "python"
     }
   ]
 }
