@@ -28,7 +28,7 @@ jobs:
           working-directory: backend
 
       - name: Run check target
-        run: make check
+        run: make -j4 --output-sync=target check
 
   # Tests the images it builds, without compose.dev.yml; server-deploy
   # publishes those of the entry marked publish.
