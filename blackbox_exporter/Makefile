@@ -1,4 +1,4 @@
-include ../config.mk
+include ../docker.mk
 
 check:
 	@echo "==> Validating blackbox exporter config..."
