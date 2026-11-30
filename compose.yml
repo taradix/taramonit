@@ -21,6 +21,7 @@ services:
       - --config.file=/etc/alertmanager/alertmanager.yml
       - --storage.path=/alertmanager
       - --web.external-url=https://${SERVER_HOSTNAME}/alertmanager
+      - --web.route-prefix=/
     restart: always
 
   alloy:
