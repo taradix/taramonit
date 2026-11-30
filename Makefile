@@ -1,5 +1,5 @@
 ENV := .env
-SUBDIRS := backend frontend
+SUBDIRS := backend frontend alertmanager alloy blackbox_exporter prometheus tempo
 TARGETS := setup check test coverage
 
 -include $(ENV)
