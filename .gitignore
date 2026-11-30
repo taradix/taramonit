@@ -3,3 +3,6 @@
 
 # Lint checker
 node_modules/
+
+# pytest-xprocess state
+.xprocess/
