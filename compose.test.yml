@@ -1,0 +1,19 @@
+# Test overrides of compose.yml, for the images under test (IMAGE_TAG).
+name: taramonit-test
+
+include:
+  - path: ./taracert/compose.dev.yml
+
+# Isolate dev and tests from a real taramonit deployment and its sibling networks.
+networks:
+  default:
+    driver_opts: !reset {}
+  taramail:
+    external: false
+    name: !reset "null"
+  taramux:
+    external: false
+    name: !reset "null"
+  tarawiki:
+    external: false
+    name: !reset "null"

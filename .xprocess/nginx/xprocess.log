@@ -1,0 +1,15 @@
+@@__xproc_block_delimiter__@@
+usage: see docker
+xdocker: error: Command 'docker compose --env-file /home/dev/src/taramonit/backend/.pytest_cache/d/taramonit/env --file /home/dev/src/taramonit/compose.yml --file /home/dev/src/taramonit/compose.test.yml --file /home/dev/src/taramonit/compose.dev.yml up -d --build nginx' returned non-zero exit status 1.
+@@__xproc_block_delimiter__@@
+usage: see docker
+xdocker: error: Command 'docker compose --env-file /home/dev/src/taramonit/backend/.pytest_cache/d/taramonit/env --file /home/dev/src/taramonit/compose.yml --file /home/dev/src/taramonit/compose.test.yml up -d --build nginx' returned non-zero exit status 1.
+@@__xproc_block_delimiter__@@
+usage: see docker
+xdocker: error: Command 'docker compose --env-file /home/dev/src/taramonit/backend/.pytest_cache/d/taramonit/env --file /home/dev/src/taramonit/compose.yml --file /home/dev/src/taramonit/compose.test.yml up -d --build nginx' returned non-zero exit status 1.
+@@__xproc_block_delimiter__@@
+usage: see docker
+xdocker: error: Command 'docker compose --env-file /home/dev/src/taramonit/backend/.pytest_cache/d/taramonit/env --file /home/dev/src/taramonit/compose.yml --file /home/dev/src/taramonit/compose.test.yml --file /home/dev/src/taramonit/compose.dev.yml up -d --build nginx' returned non-zero exit status 1.
+@@__xproc_block_delimiter__@@
+usage: see docker
+xdocker: error: Command 'docker compose --env-file /home/dev/src/taramonit/backend/.pytest_cache/d/taramonit/env --file /home/dev/src/taramonit/compose.yml --file /home/dev/src/taramonit/compose.test.yml up -d --build nginx' returned non-zero exit status 1.
