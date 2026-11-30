@@ -16,7 +16,6 @@ def env_vars():
     python_version = f"{v.major}.{v.minor}.{v.micro}"
 
     return {
-        "IMAGE_TAG": os.environ.get("IMAGE_TAG") or "test",
         "PYTHON_VERSION": python_version,
         "SERVER_HOSTNAME": "test.local",
     }
