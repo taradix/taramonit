@@ -27,7 +27,7 @@ $(NODE_MODULES): package-lock.json
 setup: $(NODE_MODULES)
 
 # The image compose.yml pins for a service, which Renovate bumps.
-IMAGE = $(shell SERVER_HOSTNAME=check docker compose config --format json 2>/dev/null | jq -r '.services["$(1)"].image')
+IMAGE = $(or $(shell SERVER_HOSTNAME=check GF_ADMIN_PASS=check docker compose config --format json | jq -r '.services["$(1)"].image // empty'),$(error No image for $(1) in compose.yml))
 # Each config is mounted where compose.yml mounts it; rule_files in
 # prometheus.yml rely on it.
 VALIDATE := docker run --rm --quiet
