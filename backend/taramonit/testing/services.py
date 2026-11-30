@@ -1,7 +1,6 @@
 """Service fixtures."""
 
 import os
-import sys
 from functools import partial
 
 import pytest
@@ -12,11 +11,7 @@ from pytest_xdocker.compose import ComposeServer
 @pytest.fixture(scope="session")
 def env_vars():
     """Environment variables for the services."""
-    v = sys.version_info
-    python_version = f"{v.major}.{v.minor}.{v.micro}"
-
     return {
-        "PYTHON_VERSION": python_version,
         "SERVER_HOSTNAME": "test.local",
     }
 
