@@ -15,6 +15,8 @@ COPY . .
 RUN npm run build
 
 FROM nginx:${NGINX_VERSION}-alpine
+# Links the ghcr package to the repository.
+LABEL org.opencontainers.image.source=https://github.com/taradix/taramonit
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf

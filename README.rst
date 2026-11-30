@@ -3,7 +3,7 @@ taraMonit
 
 .. image:: https://github.com/taradix/taramonit/workflows/test/badge.svg
        :target: https://github.com/taradix/taramonit/actions
-.. image:: https://github.com/taradix/taramonit/workflows/deploy/badge.svg
+.. image:: https://github.com/taradix/taramonit/workflows/server-deploy/badge.svg
        :target: https://status.taram.ca
 
 Status page.
