@@ -21,7 +21,7 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Set up Python environment
-        uses: taradix/.github/actions/setup-uv-env@684c4bf00077a5854e716f6bc94a57bd68928c17 # v2
+        uses: taradix/.github/actions/setup-uv-env@8a737c0ea39f51253de49d7216947592f1ce1cd9 # v2
         with:
           extras: check
           working-directory: backend
@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: taradix/.github/.github/workflows/build-images.yml@684c4bf00077a5854e716f6bc94a57bd68928c17 # v2
+    uses: taradix/.github/.github/workflows/build-images.yml@8a737c0ea39f51253de49d7216947592f1ce1cd9 # v2
 
   # Tests the images build-images pushed for the commit (IMAGE_TAG),
   # without compose.dev.yml.
@@ -49,7 +49,7 @@ jobs:
           submodules: true
 
       - name: Set up Python environment
-        uses: taradix/.github/actions/setup-uv-env@684c4bf00077a5854e716f6bc94a57bd68928c17 # v2
+        uses: taradix/.github/actions/setup-uv-env@8a737c0ea39f51253de49d7216947592f1ce1cd9 # v2
         with:
           extras: test
           working-directory: backend
