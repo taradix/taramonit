@@ -18,3 +18,4 @@ jobs:
     uses: taradix/.github/.github/workflows/cleanup-images.yml@cleanup-images
     with:
       dry-run: ${{ github.event_name == 'pull_request' }}
+      older-than: 1 minute
