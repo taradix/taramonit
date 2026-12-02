@@ -36,11 +36,3 @@ groups:
     annotations:
       summary: "Tarameteo {{ $labels.channel }} alerts failing"
       description: "Some {{ $labels.channel }} alerts couldn't be sent in the last hour."
-
-  - alert: MeteoCertExpiring
-    expr: probe_ssl_earliest_cert_expiry{cluster="meteo"} - time() < 14 * 86400
-    labels:
-      severity: warn
-    annotations:
-      summary: "Tarameteo cert expiring (instance={{ $labels.instance }})"
-      description: "A certificate on {{ $labels.instance }} expires in less than 14 days."
