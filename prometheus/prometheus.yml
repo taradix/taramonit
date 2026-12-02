@@ -20,9 +20,12 @@ scrape_configs:
     static_configs:
       - targets:
           - https://chat.taram.ca
+          - https://lesjardinsdudore.ca
           - https://lists.taram.ca
           - https://mail.taram.ca
+          - https://mdj.taram.ca
           - https://meteo.taram.ca
+          - https://status.taram.ca
           - https://wiki.taram.ca
     relabel_configs:
       - source_labels: [__address__]

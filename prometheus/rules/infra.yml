@@ -27,15 +27,6 @@ groups:
       summary: "Cert expiring (job={{ $labels.job }}, instance={{ $labels.instance }})"
       description: "A certificate on {{ $labels.instance }} expires in {{ $value | humanizeDuration }}."
 
-  - alert: AlertmanagerDown
-    expr: up{job=~".*alertmanager.*"} == 0
-    for: 5m
-    labels:
-      severity: page
-    annotations:
-      summary: "Alertmanager down"
-      description: "Prometheus cannot scrape Alertmanager for 5m."
-
   - alert: NodeFilesystemLowSpace
     expr: |
       (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} /
