@@ -191,6 +191,7 @@ services:
       - "--collector.filesystem.fs-types-exclude=^(sysfs|proc|auto|cgroup.*|tmpfs|devpts|nsfs|overlay)$"
     restart: always
     pid: host
+    uts: host
 
   prometheus:
     image: prom/prometheus:v3.16.0
