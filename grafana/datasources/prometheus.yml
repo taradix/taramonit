@@ -66,6 +66,16 @@ datasources:
       httpMethod: GET
       timeInterval: 30s
 
+  - name: tarameteo
+    type: prometheus
+    access: proxy
+    uid: tarameteo-prometheus
+    url: http://tarameteo-prometheus:9090
+    editable: false
+    jsonData:
+      httpMethod: GET
+      timeInterval: 30s
+
   - name: tarawiki
     type: prometheus
     access: proxy
