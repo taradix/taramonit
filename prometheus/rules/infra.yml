@@ -10,6 +10,15 @@ groups:
       summary: "Target down (job={{ $labels.job }}, instance={{ $labels.instance }})"
       description: "Prometheus cannot scrape {{ $labels.job }} on {{ $labels.instance }} for 5m."
 
+  - alert: ProbeFailed
+    expr: probe_success == 0
+    for: 5m
+    labels:
+      severity: page
+    annotations:
+      summary: "Probe failed (job={{ $labels.job }}, instance={{ $labels.instance }})"
+      description: "The {{ $labels.job }} probe of {{ $labels.instance }} has failed for 5m."
+
   - alert: AlertmanagerDown
     expr: up{job=~".*alertmanager.*"} == 0
     for: 5m
