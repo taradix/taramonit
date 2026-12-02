@@ -19,6 +19,14 @@ groups:
       summary: "Probe failed (job={{ $labels.job }}, instance={{ $labels.instance }})"
       description: "The {{ $labels.job }} probe of {{ $labels.instance }} has failed for 5m."
 
+  - alert: CertExpiring
+    expr: probe_ssl_earliest_cert_expiry - time() < 14 * 86400
+    labels:
+      severity: warn
+    annotations:
+      summary: "Cert expiring (job={{ $labels.job }}, instance={{ $labels.instance }})"
+      description: "A certificate on {{ $labels.instance }} expires in {{ $value | humanizeDuration }}."
+
   - alert: AlertmanagerDown
     expr: up{job=~".*alertmanager.*"} == 0
     for: 5m
