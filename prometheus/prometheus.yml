@@ -47,6 +47,16 @@ scrape_configs:
     static_configs:
       - targets: ['192.168.86.20:9090']
 
+  - job_name: 'federate-taralists'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"blackbox-.*|nginx"}'
+        - 'up'
+    static_configs:
+      - targets: ['taralists-prometheus:9090']
+
   - job_name: 'federate-taramail'
     honor_labels: true
     metrics_path: '/federate'
