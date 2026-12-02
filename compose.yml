@@ -118,6 +118,7 @@ services:
     networks:
       taramail:
       taramux:
+      tarameteo:
       tarawiki:
       default:
         aliases:
@@ -198,6 +199,7 @@ services:
     networks:
       taramail:
       taramux:
+      tarameteo:
       tarawiki:
       default:
         aliases:
@@ -241,6 +243,9 @@ networks:
   taramail:
     external: true
     name: taramail_default
+  tarameteo:
+    external: true
+    name: tarameteo_default
   taramux:
     external: true
     name: taramux_default

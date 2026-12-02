@@ -11,6 +11,9 @@ networks:
   taramail:
     external: false
     name: !reset "null"
+  tarameteo:
+    external: false
+    name: !reset "null"
   taramux:
     external: false
     name: !reset "null"
