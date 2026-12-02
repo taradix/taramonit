@@ -33,6 +33,16 @@ datasources:
           - key: service.name
             value: compose_service
 
+  - name: tarachat
+    type: prometheus
+    access: proxy
+    uid: tarachat-prometheus
+    url: http://192.168.86.20:9090
+    editable: false
+    jsonData:
+      httpMethod: GET
+      timeInterval: 30s
+
   - name: taramail
     type: prometheus
     access: proxy
