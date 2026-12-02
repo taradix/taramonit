@@ -43,6 +43,16 @@ datasources:
       httpMethod: GET
       timeInterval: 30s
 
+  - name: taralists
+    type: prometheus
+    access: proxy
+    uid: taralists-prometheus
+    url: http://taralists-prometheus:9090
+    editable: false
+    jsonData:
+      httpMethod: GET
+      timeInterval: 30s
+
   - name: taramail
     type: prometheus
     access: proxy

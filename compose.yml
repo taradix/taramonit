@@ -116,6 +116,7 @@ services:
       - GF_SERVER_ENFORCE_DOMAIN=true
       - GF_USERS_DEFAULT_THEME=light
     networks:
+      taralists:
       taramail:
       taramux:
       tarameteo:
@@ -197,6 +198,7 @@ services:
       - ./prometheus:/etc/prometheus:ro
       - prometheus-data:/prometheus
     networks:
+      taralists:
       taramail:
       taramux:
       tarameteo:
@@ -240,6 +242,9 @@ networks:
       driver: default
       config:
         - subnet: ${IPV4_NETWORK:-172.22.1}.0/24
+  taralists:
+    external: true
+    name: taralists_default
   taramail:
     external: true
     name: taramail_default

@@ -8,6 +8,9 @@ include:
 networks:
   default:
     driver_opts: !reset {}
+  taralists:
+    external: false
+    name: !reset "null"
   taramail:
     external: false
     name: !reset "null"
