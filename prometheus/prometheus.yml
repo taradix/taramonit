@@ -19,7 +19,7 @@ scrape_configs:
       module: [http_2xx]
     static_configs:
       - targets:
-          - https://chat.taram.ca
+          - https://chat.taram.ca/api/health
           - https://lists.taram.ca
           - https://mail.taram.ca
           - https://meteo.taram.ca

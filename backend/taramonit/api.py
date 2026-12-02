@@ -101,8 +101,8 @@ async def get_status(prometheus: PrometheusDep):
         wiki_status,
         wiki_availability,
     ) = await asyncio.gather(
-        prometheus.query('probe_success{instance="https://chat.taram.ca"}'),
-        prometheus.query('avg_over_time(probe_success{instance="https://chat.taram.ca"}[24h]) * 100'),
+        prometheus.query('probe_success{instance="https://chat.taram.ca/api/health"}'),
+        prometheus.query('avg_over_time(probe_success{instance="https://chat.taram.ca/api/health"}[24h]) * 100'),
         prometheus.query('clamp_max(count(dovecot_build_info), 1)'),
         prometheus.query('avg_over_time(clamp_max(count(dovecot_build_info), 1)[24h:]) * 100'),
         prometheus.query('probe_success{instance="https://lists.taram.ca"}'),
