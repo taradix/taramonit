@@ -55,6 +55,7 @@ scrape_configs:
         - '{job=~"blackbox-.*|dovecot|rspamd|postfix"}'
         - 'dovecot_build_info'
         - 'rspamd_info'
+        - 'up'
     static_configs:
       - targets: ['taramail-prometheus:9090']
 
@@ -74,6 +75,7 @@ scrape_configs:
     params:
       'match[]':
         - '{job=~"blackbox-.*"}'
+        - 'up'
     static_configs:
       - targets: ['tarawiki-prometheus:9090']
 
