@@ -168,7 +168,7 @@ services:
         aliases:
           - taramonit-nginx-exporter
     command:
-      - '-nginx.scrape-uri=http://taramonit-nginx/nginx_status'
+      - '-nginx.scrape-uri=http://taramonit-nginx:8080/nginx_status'
     restart: always
 
   node-exporter:
