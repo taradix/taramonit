@@ -41,7 +41,7 @@ scrape_configs:
     metrics_path: '/federate'
     params:
       'match[]':
-        - '{job=~"probe|dovecot|rspamd|postfix"}'
+        - '{job=~"blackbox-.*|dovecot|rspamd|postfix"}'
         - 'dovecot_build_info'
         - 'rspamd_info'
     static_configs:
@@ -62,7 +62,7 @@ scrape_configs:
     metrics_path: '/federate'
     params:
       'match[]':
-        - '{job="probe"}'
+        - '{job=~"blackbox-.*"}'
     static_configs:
       - targets: ['tarawiki-prometheus:9090']
 
