@@ -1,7 +1,7 @@
 """Integration tests for the nginx service."""
 
 from hamcrest import assert_that, contains_string, has_entries, has_properties
-from httpx import Client
+from httpx import Client, get
 
 
 def test_nginx_redirects_http_to_https(nginx_service):
@@ -32,8 +32,8 @@ def test_nginx_proxies_frontend(nginx_client):
     ))
 
 
-def test_nginx_status(nginx_client):
-    response = nginx_client.get("/nginx_status")
+def test_nginx_status(nginx_service):
+    response = get(f"http://{nginx_service.ip}:8080/nginx_status")
 
     assert_that(response, has_properties(
         status_code=200,
