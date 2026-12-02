@@ -19,7 +19,7 @@ scrape_configs:
       module: [http_2xx]
     static_configs:
       - targets:
-          - https://chat.taram.ca/api/health
+          - https://chat.taram.ca
           - https://lists.taram.ca
           - https://mail.taram.ca
           - https://meteo.taram.ca
@@ -35,6 +35,17 @@ scrape_configs:
   - job_name: 'cadvisor'
     static_configs:
       - targets: ['taramonit-cadvisor:8080']
+
+  # On its own host (the Jetson), so reached over the LAN instead of a Docker network.
+  - job_name: 'federate-tarachat'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"blackbox-.*|jetson|nginx|node"}'
+        - 'up'
+    static_configs:
+      - targets: ['192.168.86.20:9090']
 
   - job_name: 'federate-taramail'
     honor_labels: true
