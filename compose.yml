@@ -1,4 +1,7 @@
-name: taramonit
+# Safe anywhere: development and tests use this file alone, building the
+# images from source. Production adds its overrides with COMPOSE_FILE in
+# its .env.
+name: taramonit-dev
 
 include:
   - path: ./taracert/compose.yml
@@ -38,6 +41,7 @@ services:
 
   api:
     image: ghcr.io/taradix/taramonit-backend:${IMAGE_TAG:-dev}
+    build: backend
     depends_on:
       prometheus:
         condition: service_started
@@ -56,6 +60,12 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
+    # docker compose watch: syncs code changes and restarts the API.
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./backend/taramonit
+          target: /app/taramonit
 
   blackbox-exporter:
     image: prom/blackbox-exporter:v0.29.1
@@ -89,6 +99,7 @@ services:
 
   frontend:
     image: ghcr.io/taradix/taramonit-frontend:${IMAGE_TAG:-dev}
+    build: frontend
     networks:
       default:
         aliases:
@@ -155,7 +166,6 @@ services:
       taramux:
       tarawiki:
       default:
-        ipv4_address: ${IPV4_NETWORK:-172.22.1}.240
         aliases:
           - taramonit-nginx
     restart: always
@@ -233,31 +243,16 @@ services:
       - '--auth.enabled=false'
     restart: always
 
+# Local networks; production's overrides fix the default one and join the
+# sibling projects' networks.
 networks:
   default:
     driver: bridge
-    driver_opts:
-      com.docker.network.bridge.name: br-taramonit
-    enable_ipv6: true
-    ipam:
-      driver: default
-      config:
-        - subnet: ${IPV4_NETWORK:-172.22.1}.0/24
   taralists:
-    external: true
-    name: taralists_default
   taramail:
-    external: true
-    name: taramail_default
   tarameteo:
-    external: true
-    name: tarameteo_default
   taramux:
-    external: true
-    name: taramux_default
   tarawiki:
-    external: true
-    name: tarawiki_default
 
 volumes:
   alertmanager-data:
