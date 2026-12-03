@@ -19,6 +19,9 @@ services:
       - --storage.path=/alertmanager
       - --web.external-url=https://${SERVER_HOSTNAME}/alertmanager
       - --web.route-prefix=/
+    secrets:
+      - telegram_bot_token
+      - telegram_chat_id
     restart: always
 
   alloy:
@@ -264,3 +267,9 @@ volumes:
   grafana-data:
   prometheus-data:
   tempo-data:
+
+secrets:
+  telegram_bot_token:
+    environment: TELEGRAM_BOT_TOKEN
+  telegram_chat_id:
+    environment: TELEGRAM_CHAT_ID

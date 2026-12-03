@@ -17,3 +17,7 @@ receivers:
         send_resolved: true
         tls_config:
           insecure_skip_verify: true
+    telegram_configs:
+      - bot_token_file: /run/secrets/telegram_bot_token
+        chat_id_file: /run/secrets/telegram_chat_id
+        send_resolved: true
