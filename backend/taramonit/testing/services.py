@@ -5,13 +5,14 @@ from functools import partial
 
 import pytest
 from httpx import Client
-from pytest_xdocker.compose import ComposeServer
+from pytest_xdocker.compose import ComposeServer, PullPolicy
 
 
 @pytest.fixture(scope="session")
 def env_vars():
     """Environment variables for the services."""
     return {
+        "CERT_SELF_SIGNED": "1",
         "SERVER_HOSTNAME": "test.local",
     }
 
@@ -33,14 +34,13 @@ def env_file(env_vars, request):
 @pytest.fixture(scope="session")
 def compose_server(env_file, process, request):
     """Compose server built from source, or for the prebuilt images tagged IMAGE_TAG."""
-    root = request.config.rootpath.parent
-    names = ["compose.yml", "compose.test.yml"]
-    if not os.environ.get("IMAGE_TAG"):
-        names.append("compose.dev.yml")
+    image_tag = os.environ.get("IMAGE_TAG")
     return partial(
         ComposeServer,
         env_file=env_file,
-        compose_files=[root / name for name in names],
+        compose_files=[request.config.rootpath.parent / "compose.yml"],
+        build=not image_tag,
+        pull=PullPolicy.MISSING if image_tag else None,
         process=process,
     )
 
