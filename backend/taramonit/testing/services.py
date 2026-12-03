@@ -5,7 +5,7 @@ from functools import partial
 
 import pytest
 from httpx import Client
-from pytest_xdocker.compose import ComposeServer
+from pytest_xdocker.compose import ComposeServer, PullPolicy
 
 
 @pytest.fixture(scope="session")
@@ -31,25 +31,16 @@ def env_file(env_vars, request):
     return env_file
 
 
-class PulledComposeServer(ComposeServer):
-    """Compose server that pulls the images instead of building them."""
-
-    def prepare_func(self, controldir):
-        data = super().prepare_func(controldir)
-        command = self.compose().up(controldir.basename).with_optionals("--no-build", "--pull=missing")
-        if self.recreate:
-            command = command.with_force_recreate().with_optionals("--no-deps")
-        return data._replace(args=command)
-
-
 @pytest.fixture(scope="session")
 def compose_server(env_file, process, request):
     """Compose server built from source, or for the prebuilt images tagged IMAGE_TAG."""
-    server = PulledComposeServer if os.environ.get("IMAGE_TAG") else ComposeServer
+    image_tag = os.environ.get("IMAGE_TAG")
     return partial(
-        server,
+        ComposeServer,
         env_file=env_file,
         compose_files=[request.config.rootpath.parent / "compose.yml"],
+        build=not image_tag,
+        pull=PullPolicy.MISSING if image_tag else None,
         process=process,
     )
 
