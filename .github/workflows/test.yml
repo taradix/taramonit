@@ -35,7 +35,7 @@ jobs:
       packages: write
     uses: taradix/.github/.github/workflows/build-images.yml@promote-images
     with:
-      candidate: true
+      tag: ${{ github.sha }}-candidate
 
   # Tests the images build-images pushed for the commit (IMAGE_TAG),
   # without compose.dev.yml.
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: images
     env:
-      IMAGE_TAG: ${{ github.sha }}-candidate
+      IMAGE_TAG: ${{ needs.images.outputs.tag }}
     steps:
       - name: Check out
         uses: actions/checkout@v7
@@ -93,8 +93,8 @@ jobs:
           path: frontend/coverage
         if: ${{ failure() }}
 
-  # After the tests, pass or fail: promotes the candidates to <sha> when they
-  # passed on main, and removes the -candidate tags either way.
+  # After the tests, pass or fail: gives the candidates the commit SHA when
+  # they passed on main, and removes the -candidate tags either way.
   promote:
     if: always()
     needs: [images, check, backend-test, frontend-test]
@@ -103,6 +103,7 @@ jobs:
       packages: write
     uses: taradix/.github/.github/workflows/promote-images.yml@promote-images
     with:
+      from: ${{ needs.images.outputs.tag }}
       promote: ${{ github.event_name == 'push' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
 
   server-deploy:
