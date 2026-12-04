@@ -20,6 +20,7 @@ scrape_configs:
     static_configs:
       - targets:
           - https://chat.taram.ca
+          - https://id.taram.ca
           - https://lists.taram.ca
           - https://mail.taram.ca
           - https://meteo.taram.ca
@@ -57,6 +58,16 @@ scrape_configs:
         - 'up'
     static_configs:
       - targets: ['taralists-prometheus:9090']
+
+  - job_name: 'federate-taramid'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job=~"blackbox-.*|nginx"}'
+        - 'up'
+    static_configs:
+      - targets: ['taramid-prometheus:9090']
 
   - job_name: 'federate-taramail'
     honor_labels: true
