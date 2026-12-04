@@ -29,6 +29,9 @@ networks:
   tarameteo:
     external: true
     name: tarameteo_default
+  taramid:
+    external: true
+    name: taramid_default
   taramux:
     external: true
     name: taramux_default
