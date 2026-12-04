@@ -8,3 +8,20 @@ modules:
       preferred_ip_protocol: "ip4"
       tls_config:
         insecure_skip_verify: true
+
+  # Stops after the TLS handshake: taramx is a public relay, so no mail is sent.
+  smtp_starttls:
+    prober: tcp
+    timeout: 5s
+    tcp:
+      preferred_ip_protocol: "ip4"
+      query_response:
+        - expect: "^220 "
+        - send: "EHLO blackbox-exporter"
+        - expect: "^250-STARTTLS"
+        - send: "STARTTLS"
+        - expect: "^220"
+        - starttls: true
+        - send: "EHLO blackbox-exporter"
+        - expect: "^250 "
+        - send: "QUIT"
