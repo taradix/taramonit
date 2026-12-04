@@ -34,11 +34,12 @@ services:
     volumes:
       - ./alloy/config.river:/etc/alloy/config.river:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-data:/var/lib/alloy/data
     networks:
       default:
         aliases:
           - taramonit-alloy
-    command: [ "run", "/etc/alloy/config.river" ]
+    command: [ "run", "/etc/alloy/config.river", "--storage.path=/var/lib/alloy/data" ]
     restart: always
 
   api:
@@ -159,6 +160,8 @@ services:
 
   loki:
     image: grafana/loki:3.7.11
+    volumes:
+      - loki-data:/loki
     networks:
       default:
         aliases:
@@ -166,6 +169,9 @@ services:
     command:
       - '-config.file=/etc/loki/local-config.yaml'
       - '-ingester.min-ready-duration=0s'
+      - '-compactor.retention-enabled=true'
+      - '-compactor.delete-request-store=filesystem'
+      - '-store.retention=30d'
     restart: always
 
   nginx:
@@ -278,7 +284,9 @@ networks:
 
 volumes:
   alertmanager-data:
+  alloy-data:
   grafana-data:
+  loki-data:
   prometheus-data:
   tempo-data:
 
