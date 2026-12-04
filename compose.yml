@@ -12,6 +12,9 @@ services:
     volumes:
       - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
       - alertmanager-data:/alertmanager
+    secrets:
+      - telegram_bot_token
+      - telegram_chat_id
     networks:
       taramail:
       default:
@@ -22,9 +25,6 @@ services:
       - --storage.path=/alertmanager
       - --web.external-url=https://${SERVER_HOSTNAME}/alertmanager
       - --web.route-prefix=/
-    secrets:
-      - telegram_bot_token
-      - telegram_chat_id
     restart: always
 
   alloy:
@@ -231,6 +231,7 @@ services:
       taramail:
       taramux:
       tarameteo:
+      taramid:
       tarawiki:
       default:
         aliases:

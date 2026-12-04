@@ -65,6 +65,16 @@ datasources:
           name: TraceID
       httpMethod: POST
 
+  - name: taramid
+    type: prometheus
+    access: proxy
+    uid: taramid-prometheus
+    url: http://taramid-prometheus:9090
+    editable: false
+    jsonData:
+      httpMethod: GET
+      timeInterval: 30s
+
   - name: taramonit
     type: prometheus
     access: proxy
