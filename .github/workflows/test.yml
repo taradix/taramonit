@@ -29,26 +29,23 @@ jobs:
       - name: Run check target
         run: make -j4 --output-sync=target check
 
-  images:
+  # Builds the images, tests them, and pushes them once they passed on main,
+  # for server-deploy.
+  backend-test:
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    uses: taradix/.github/.github/workflows/build-images.yml@c079c897759d3f16d109670e6ddeeab770eb4ffa # v2
-    with:
-      tag: ${{ github.sha }}-candidate
-
-  # Tests the images build-images pushed for the commit (IMAGE_TAG),
-  # pulling them instead of building.
-  backend-test:
-    runs-on: ubuntu-latest
-    needs: images
     env:
-      IMAGE_TAG: ${{ needs.images.outputs.tag }}
+      IMAGE_TAG: ${{ github.sha }}
     steps:
       - name: Check out
         uses: actions/checkout@v7
         with:
           submodules: true
+
+      - name: Build images
+        uses: taradix/.github/actions/build-images@ab1aa7b040ff73e8bcdad5b2693b1e541fa5f776 # v2
 
       - name: Set up Python environment
         uses: taradix/.github/actions/setup-uv-env@c079c897759d3f16d109670e6ddeeab770eb4ffa # v2
@@ -63,6 +60,10 @@ jobs:
       - name: Run coverage target
         working-directory: backend
         run: make coverage
+
+      - name: Push images
+        if: github.event_name == 'push'
+        uses: taradix/.github/actions/push-images@ab1aa7b040ff73e8bcdad5b2693b1e541fa5f776 # v2
 
       - name: Upload HTML report on failure
         uses: actions/upload-artifact@v7
@@ -93,21 +94,8 @@ jobs:
           path: frontend/coverage
         if: ${{ failure() }}
 
-  # After the tests, pass or fail: gives the candidates the commit SHA when
-  # they passed on main, and removes the -candidate tags either way.
-  promote:
-    if: always()
-    needs: [images, check, backend-test, frontend-test]
-    permissions:
-      contents: read
-      packages: write
-    uses: taradix/.github/.github/workflows/promote-images.yml@c079c897759d3f16d109670e6ddeeab770eb4ffa # v2
-    with:
-      from: ${{ needs.images.outputs.tag }}
-      promote: ${{ github.event_name == 'push' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-
   server-deploy:
     if: github.event_name == 'push'
-    needs: [check, backend-test, frontend-test, promote]
+    needs: [check, backend-test, frontend-test]
     uses: ./.github/workflows/server-deploy.yml
     secrets: inherit
