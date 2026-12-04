@@ -27,7 +27,7 @@ check: $(VENV)
 .PHONY: test
 test: $(VENV)
 	@echo "==> Testing Python code..."
-	@$(RUN) coverage run -p -m pytest $(PYTEST_ARGS)
+	@$(RUN) coverage run -p -m pytest
 
 .PHONY: coverage
 coverage: $(VENV)

@@ -129,7 +129,3 @@ parallel = true
 source = [
     "taramonit",
 ]
-# The compose fixtures, which only the integration tests run.
-omit = [
-    "taramonit/testing/services.py",
-]
