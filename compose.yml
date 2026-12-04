@@ -16,7 +16,6 @@ services:
       - telegram_bot_token
       - telegram_chat_id
     networks:
-      taramail:
       default:
         aliases:
           - taramonit-alertmanager
