@@ -21,8 +21,10 @@ scrape_configs:
       - targets:
           - https://chat.taram.ca
           - https://id.taram.ca
+          - https://lesjardinsdudore.ca
           - https://lists.taram.ca
           - https://mail.taram.ca
+          - https://mdj.taram.ca
           - https://meteo.taram.ca
           - https://status.taram.ca
           - https://taram.ca
