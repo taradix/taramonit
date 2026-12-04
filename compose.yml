@@ -71,12 +71,18 @@ services:
 
   blackbox-exporter:
     image: prom/blackbox-exporter:v0.29.1
+    # The directory, not the file: git checkout replaces the file, which a
+    # file mount would keep showing the old version of.
     volumes:
-      - ./blackbox_exporter/config.yml:/etc/blackbox_exporter/config.yml
+      - ./blackbox_exporter:/etc/blackbox_exporter:ro
     networks:
       default:
         aliases:
           - taramonit-blackbox-exporter
+    command:
+      - '--config.file=/etc/blackbox_exporter/config.yml'
+      # make deploy only recreates containers whose compose service changed.
+      - '--config.enable-auto-reload'
     restart: always
 
   cadvisor:
@@ -241,6 +247,8 @@ services:
       - '--web.console.libraries=/usr/share/prometheus/console_libraries'
       - '--web.console.templates=/usr/share/prometheus/consoles'
       - '--storage.tsdb.retention.time=30d'
+      # make deploy only recreates containers whose compose service changed.
+      - '--config.auto-reload'
     restart: always
 
   tempo:
