@@ -15,6 +15,22 @@ discovery.relabel "docker_logs" {
     regex = "^tara.*"
     action = "keep"
   }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    target_label  = "compose_project"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "compose_service"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+  }
 }
 
 loki.write "to_loki" {
@@ -24,13 +40,6 @@ loki.write "to_loki" {
 loki.source.docker "containers" {
   targets = discovery.relabel.docker_logs.output
   host    = "unix:///var/run/docker.sock"
-
-
-  labels = {
-    compose_project = "{{.DockerComposeProject}}",
-    compose_service = "{{.DockerComposeService}}",
-    container       = "{{.ContainerName}}",
-  }
 
   forward_to = [loki.write.to_loki.receiver]
 }
