@@ -72,11 +72,14 @@ services:
   blackbox-exporter:
     image: prom/blackbox-exporter:v0.29.1
     volumes:
-      - ./blackbox_exporter/config.yml:/etc/blackbox_exporter/config.yml
+      - ./blackbox_exporter:/etc/blackbox_exporter:ro
     networks:
       default:
         aliases:
           - taramonit-blackbox-exporter
+    command:
+      - '--config.file=/etc/blackbox_exporter/config.yml'
+      - '--config.enable-auto-reload'
     restart: always
 
   cadvisor:
@@ -241,6 +244,7 @@ services:
       - '--web.console.libraries=/usr/share/prometheus/console_libraries'
       - '--web.console.templates=/usr/share/prometheus/consoles'
       - '--storage.tsdb.retention.time=30d'
+      - '--config.auto-reload'
     restart: always
 
   tempo:
