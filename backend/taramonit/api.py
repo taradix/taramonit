@@ -81,78 +81,39 @@ def get_prometheus(request: Request):
 PrometheusDep = Annotated[Prometheus, Depends(get_prometheus)]
 
 
+# Each service's query is 1 when up. Listed rather than discovered, so a service
+# whose series vanish shows as down instead of disappearing from the page.
+SERVICES = {
+    "Chat": 'probe_success{cluster="chat", instance="http://tarachat-backend/health"}',
+    "Dovecot": 'clamp_max(count(dovecot_build_info), 1)',
+    "ID": 'probe_success{instance="https://id.taram.ca"}',
+    "Lists": 'probe_success{instance="https://lists.taram.ca"}',
+    "Mail (incoming)": 'probe_success{instance="mx.taram.ca:25"}',
+    "Mail (outgoing)": 'min(probe_success{job="blackbox-smtp-postfix"})',
+    "Mail (web)": 'probe_success{instance="https://mail.taram.ca"}',
+    "Meteo": 'probe_success{instance="https://meteo.taram.ca"}',
+    "Rspamd": 'clamp_max(count(rspamd_config), 1)',
+    "Website": 'probe_success{instance="https://taram.ca"}',
+    "Wiki": 'probe_success{instance="https://wiki.taram.ca"}',
+}
+
+
 @app.get("/api/status", response_model=OverallStatus)
 async def get_status(prometheus: PrometheusDep):
     """Get overall status of all services."""
-
-    (
-        chat_status,
-        chat_availability,
-        dovecot_status,
-        dovecot_availability,
-        lists_status,
-        lists_availability,
-        mail_status,
-        mail_availability,
-        meteo_status,
-        meteo_availability,
-        rspamd_status,
-        rspamd_availability,
-        wiki_status,
-        wiki_availability,
-    ) = await asyncio.gather(
-        prometheus.query('probe_success{cluster="chat", instance="http://tarachat-backend/health"}'),
-        prometheus.query('avg_over_time(probe_success{cluster="chat", instance="http://tarachat-backend/health"}[24h]) * 100'),
-        prometheus.query('clamp_max(count(dovecot_build_info), 1)'),
-        prometheus.query('avg_over_time(clamp_max(count(dovecot_build_info), 1)[24h:]) * 100'),
-        prometheus.query('probe_success{instance="https://lists.taram.ca"}'),
-        prometheus.query('avg_over_time(probe_success{instance="https://lists.taram.ca"}[24h]) * 100'),
-        prometheus.query('probe_success{instance="https://mail.taram.ca"}'),
-        prometheus.query('avg_over_time(probe_success{instance="https://mail.taram.ca"}[24h]) * 100'),
-        prometheus.query('probe_success{instance="https://meteo.taram.ca"}'),
-        prometheus.query('avg_over_time(probe_success{instance="https://meteo.taram.ca"}[24h]) * 100'),
-        prometheus.query('clamp_max(count(rspamd_config), 1)'),
-        prometheus.query('avg_over_time(clamp_max(count(rspamd_config), 1)[24h:]) * 100'),
-        prometheus.query('probe_success{instance="https://wiki.taram.ca"}'),
-        prometheus.query('avg_over_time(probe_success{instance="https://wiki.taram.ca"}[24h]) * 100'),
-    )
+    results = await asyncio.gather(*(
+        prometheus.query(q)
+        for query in SERVICES.values()
+        for q in (query, f"avg_over_time(({query})[24h:]) * 100")
+    ))
 
     services = [
         ServiceStatus(
-            name="Chat",
-            status="up" if chat_status else "down",
-            availability_24h=chat_availability
-        ),
-        ServiceStatus(
-            name="Dovecot",
-            status="up" if dovecot_status else "down",
-            availability_24h=dovecot_availability
-        ),
-        ServiceStatus(
-            name="Lists",
-            status="up" if lists_status else "down",
-            availability_24h=lists_availability
-        ),
-        ServiceStatus(
-            name="Mail (web)",
-            status="up" if mail_status else "down",
-            availability_24h=mail_availability
-        ),
-        ServiceStatus(
-            name="Meteo",
-            status="up" if meteo_status else "down",
-            availability_24h=meteo_availability
-        ),
-        ServiceStatus(
-            name="Rspamd",
-            status="up" if rspamd_status else "down",
-            availability_24h=rspamd_availability
-        ),
-        ServiceStatus(
-            name="Wiki",
-            status="up" if wiki_status else "down",
-            availability_24h=wiki_availability
-        ),
+            name=name,
+            status="up" if status else "down",
+            availability_24h=availability,
+        )
+        for name, status, availability in zip(SERVICES, results[::2], results[1::2], strict=True)
     ]
 
     # Determine overall status

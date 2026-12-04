@@ -25,7 +25,23 @@ scrape_configs:
           - https://mail.taram.ca
           - https://meteo.taram.ca
           - https://status.taram.ca
+          - https://taram.ca
           - https://wiki.taram.ca
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: taramonit-blackbox-exporter:9115
+
+  - job_name: 'blackbox-smtp'
+    metrics_path: /probe
+    params:
+      module: [smtp_starttls]
+    static_configs:
+      - targets:
+          - mx.taram.ca:25
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
