@@ -23,7 +23,6 @@ scrape_configs:
           - https://id.taram.ca
           - https://lists.taram.ca
           - https://mail.taram.ca
-          - https://mdj.taram.ca
           - https://meteo.taram.ca
           - https://status.taram.ca
           - https://taram.ca

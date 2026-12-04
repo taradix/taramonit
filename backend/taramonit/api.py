@@ -91,7 +91,6 @@ SERVICES = {
     "Mail (incoming)": 'probe_success{instance="mx.taram.ca:25"}',
     "Mail (outgoing)": 'min(probe_success{job="blackbox-smtp-postfix"})',
     "Mail (web)": 'probe_success{instance="https://mail.taram.ca"}',
-    "MDJ": 'probe_success{instance="https://mdj.taram.ca"}',
     "Meteo": 'probe_success{instance="https://meteo.taram.ca"}',
     "Rspamd": 'clamp_max(count(rspamd_config), 1)',
     "Website": 'probe_success{instance="https://taram.ca"}',
