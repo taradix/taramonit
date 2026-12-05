@@ -1,6 +1,16 @@
 groups:
 - name: infra
   rules:
+  # Always firing, so the Gatus in taramx can check that the alerting
+  # pipeline is up. Alertmanager routes it nowhere.
+  - alert: Watchdog
+    expr: vector(1)
+    labels:
+      severity: none
+    annotations:
+      summary: "Watchdog"
+      description: "Always firing while Prometheus evaluates rules and reaches Alertmanager."
+
   - alert: TargetDown
     expr: up == 0
     for: 5m
