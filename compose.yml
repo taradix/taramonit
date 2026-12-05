@@ -121,6 +121,7 @@ services:
       - grafana-data:/var/lib/grafana
     environment:
       - GF_AUTH_ANONYMOUS_ENABLED=false
+      - GF_AUTH_GENERIC_OAUTH_AUTO_LOGIN=true
       - GF_AUTH_GENERIC_OAUTH_ENABLED=true
       - GF_AUTH_GENERIC_OAUTH_NAME=Taram
       - GF_AUTH_GENERIC_OAUTH_CLIENT_ID=grafana
