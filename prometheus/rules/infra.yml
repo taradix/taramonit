@@ -1,8 +1,6 @@
 groups:
 - name: infra
   rules:
-  # Always firing, so the Gatus in taramx can check that the alerting
-  # pipeline is up. Alertmanager routes it nowhere.
   - alert: Watchdog
     expr: vector(1)
     labels:
