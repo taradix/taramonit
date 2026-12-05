@@ -14,6 +14,8 @@ def env_vars():
     return {
         "CERT_SELF_SIGNED": "1",
         "SERVER_HOSTNAME": "test.local",
+        "TELEGRAM_BOT_TOKEN": "test",
+        "TELEGRAM_CHAT_ID": "1",
     }
 
 
@@ -50,6 +52,14 @@ def nginx_service(compose_server):
     """Nginx service fixture."""
     server = compose_server("start worker process")
     with server.run("nginx") as service:
+        yield service
+
+
+@pytest.fixture(scope="session")
+def alertmanager_service(compose_server):
+    """Alertmanager service fixture."""
+    server = compose_server("Listening on")
+    with server.run("alertmanager") as service:
         yield service
 
 
