@@ -71,7 +71,7 @@ services:
           target: /app/taramonit
 
   blackbox-exporter:
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     volumes:
       - ./blackbox_exporter:/etc/blackbox_exporter:ro
     networks:
