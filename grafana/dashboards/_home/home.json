@@ -883,7 +883,7 @@
       },
       "id": 30,
       "options": {
-        "alertInstanceLabelFilter": "",
+        "alertInstanceLabelFilter": "{alertname!=\"Watchdog\"}",
         "alertName": "",
         "dashboardAlerts": false,
         "groupBy": [],
