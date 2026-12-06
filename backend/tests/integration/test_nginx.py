@@ -1,5 +1,8 @@
 """Integration tests for the nginx service."""
 
+import socket
+import ssl
+
 from hamcrest import assert_that, contains_string, has_entries, has_properties, only_contains
 from httpx import Client, get, post
 
@@ -48,6 +51,19 @@ def test_nginx_watchdog_is_read_only(alertmanager_service, nginx_client):
     response = nginx_client.post("/watchdog", json=[])
 
     assert_that(response, has_properties(status_code=403))
+
+
+def test_nginx_takes_proxy_protocol_on_8443(nginx_service):
+    context = ssl.create_default_context()
+    context.check_hostname = False
+    context.verify_mode = ssl.CERT_NONE
+    with socket.create_connection((nginx_service.ip, 8443), timeout=5) as sock:
+        sock.sendall(b"PROXY TCP4 203.0.113.7 192.0.2.1 12345 8443\r\n")
+        with context.wrap_socket(sock) as tls:
+            tls.sendall(b"GET /api/status HTTP/1.1\r\nHost: test.local\r\nConnection: close\r\n\r\n")
+            response = tls.recv(1024)
+
+    assert_that(response.decode(), contains_string("HTTP/1.1 200"))
 
 
 def test_nginx_status(nginx_service):
