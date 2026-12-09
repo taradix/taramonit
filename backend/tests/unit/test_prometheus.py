@@ -4,13 +4,8 @@ import httpx
 import pytest
 from hamcrest import assert_that, equal_to
 
-from taramonit.prometheus import Prometheus, PrometheusError
-
-
-def prometheus_with(handler):
-    """Prometheus whose requests are answered by `handler`."""
-    client = httpx.AsyncClient(base_url="http://localhost", transport=httpx.MockTransport(handler))
-    return Prometheus(client)
+from taramonit.prometheus import PrometheusError
+from taramonit.testing.prometheus import stub_prometheus
 
 
 def respond(status_code=200, **json):
@@ -32,7 +27,7 @@ def raise_error(error):
 ])
 async def test_prometheus_query_result(data, expected):
     """Querying Prometheus should return the first value, or None for an empty result."""
-    prometheus = prometheus_with(respond(status="success", data=data))
+    prometheus = stub_prometheus(respond(status="success", data=data))
 
     result = await prometheus.query("test")
 
@@ -50,7 +45,7 @@ async def test_prometheus_query_result(data, expected):
 ])
 async def test_prometheus_query_failure(handler):
     """Querying Prometheus should raise PrometheusError when it fails or answers unexpectedly."""
-    prometheus = prometheus_with(handler)
+    prometheus = stub_prometheus(handler)
 
     with pytest.raises(PrometheusError):
         await prometheus.query("test")
