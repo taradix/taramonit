@@ -1,3 +1,8 @@
+Version 0.3.0
+-------------
+
+-   Alert when a project's database is down.
+
 Version 0.2.0
 -------------
 
