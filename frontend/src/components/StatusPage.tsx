@@ -25,7 +25,7 @@ function StatusPage({ status, loading, error, lastUpdated, onRefresh }: StatusPa
     )
   }
 
-  if (error) {
+  if (error && !status) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center bg-white rounded-lg shadow-md p-8 max-w-md">
@@ -65,6 +65,12 @@ function StatusPage({ status, loading, error, lastUpdated, onRefresh }: StatusPa
         <h1 className="text-4xl font-bold text-gray-900 mb-2">{t('app.title')}</h1>
         <p className="text-gray-600">{t('app.subtitle')}</p>
       </header>
+
+      {error && (
+        <div role="alert" className="bg-yellow-100 text-yellow-800 rounded-lg shadow-md p-4 mb-8">
+          {t('error.stale', { error })}
+        </div>
+      )}
 
       {/* Overall Status Banner */}
       <div className="bg-white rounded-lg shadow-md p-8 mb-8">

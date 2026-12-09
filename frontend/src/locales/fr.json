@@ -7,7 +7,8 @@
     "allOperational": "Tous les systèmes opérationnels",
     "operational": "Opérationnel",
     "degradedPerformance": "Performance dégradée",
-    "down": "Hors service"
+    "down": "Hors service",
+    "unknown": "Inconnu"
   },
   "loading": {
     "status": "Chargement de l'état..."
@@ -16,7 +17,8 @@
     "unableToLoad": "Impossible de charger l'état",
     "tryAgain": "Réessayer",
     "failedToFetch": "Échec de la récupération de l'état",
-    "unknown": "Erreur inconnue"
+    "unknown": "Erreur inconnue",
+    "stale": "Actualisation impossible ({{error}}) : voici le dernier état."
   },
   "services": {
     "title": "Services",

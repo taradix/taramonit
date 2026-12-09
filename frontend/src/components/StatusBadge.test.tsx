@@ -27,6 +27,17 @@ describe('StatusBadge', () => {
     expect(screen.getByText('✗')).toBeInTheDocument()
   })
 
+  it('renders unknown status correctly', () => {
+    render(<StatusBadge status="unknown" />)
+    expect(screen.getByText('Unknown')).toBeInTheDocument()
+    expect(screen.getByText('?')).toBeInTheDocument()
+  })
+
+  it('renders an unexpected status as unknown', () => {
+    render(<StatusBadge status={'unexpected' as never} />)
+    expect(screen.getByText('Unknown')).toBeInTheDocument()
+  })
+
   it('applies large size classes when large prop is true', () => {
     const { container } = render(<StatusBadge status="operational" large />)
     const badge = container.querySelector('.text-2xl')

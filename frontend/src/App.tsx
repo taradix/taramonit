@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { OverallStatus } from './types'
+import { OverallStatus, isOverallStatus } from './types'
 import StatusPage from './components/StatusPage'
 import backgroundImage from "./assets/taram.jpeg";
 
@@ -17,7 +17,10 @@ function App() {
       if (!response.ok) {
         throw new Error(t('error.failedToFetch'))
       }
-      const data = await response.json()
+      const data: unknown = await response.json()
+      if (!isOverallStatus(data)) {
+        throw new Error(t('error.failedToFetch'))
+      }
       setStatus(data)
       setError(null)
       setLastUpdated(new Date())
