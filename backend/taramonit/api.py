@@ -26,7 +26,7 @@ from taramonit.telemetry import (
     setup_telemetry,
 )
 
-logger = logging.getLogger("uvicorn")
+logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
