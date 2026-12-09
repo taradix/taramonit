@@ -16,9 +16,10 @@ from taramonit.api import (
 from taramonit.prometheus import Prometheus
 
 
-def use_prometheus(handler, prometheus_url):
-    """Answer the app's Prometheus queries with `handler`."""
-    client = httpx.AsyncClient(base_url=prometheus_url, transport=httpx.MockTransport(handler))
+def stub_prometheus(api_app, handler):
+    """Answer `api_app`'s Prometheus queries with `handler`, until the fixture clears the override."""
+    base_url = api_app.app.state.http_client.base_url
+    client = httpx.AsyncClient(base_url=base_url, transport=httpx.MockTransport(handler))
     app.dependency_overrides[get_prometheus] = lambda: Prometheus(client)
 
 
@@ -38,11 +39,11 @@ def test_api_status(api_app):
     ))
 
 
-def test_api_status_missing_series(api_app, prometheus_url):
+def test_api_status_missing_series(api_app):
     """A service whose series is missing should be down, the rest unaffected."""
-    use_prometheus(
+    stub_prometheus(
+        api_app,
         lambda request: result(None if "id.taram.ca" in request.url.params["query"] else 1.0),
-        prometheus_url,
     )
 
     response = api_app.get("/api/status")
@@ -56,11 +57,11 @@ def test_api_status_missing_series(api_app, prometheus_url):
     ))
 
 
-def test_api_status_prometheus_failure(api_app, prometheus_url):
+def test_api_status_prometheus_failure(api_app):
     """A service that Prometheus fails to answer for should be unknown, the rest unaffected."""
-    use_prometheus(
+    stub_prometheus(
+        api_app,
         lambda request: httpx.Response(500) if "id.taram.ca" in request.url.params["query"] else result(1.0),
-        prometheus_url,
     )
 
     response = api_app.get("/api/status")
@@ -74,11 +75,11 @@ def test_api_status_prometheus_failure(api_app, prometheus_url):
     ))
 
 
-def test_api_status_availability_failure(api_app, prometheus_url):
+def test_api_status_availability_failure(api_app):
     """A service whose availability Prometheus fails to answer for should be unknown."""
-    use_prometheus(
+    stub_prometheus(
+        api_app,
         lambda request: httpx.Response(500) if "avg_over_time" in request.url.params["query"] else result(1.0),
-        prometheus_url,
     )
 
     response = api_app.get("/api/status")
@@ -88,12 +89,12 @@ def test_api_status_availability_failure(api_app, prometheus_url):
     ))
 
 
-def test_api_status_prometheus_down(api_app, prometheus_url):
+def test_api_status_prometheus_down(api_app):
     """The status should be unknown, not an error, when Prometheus can't be reached."""
     def handler(request):
         raise httpx.ConnectError("refused")
 
-    use_prometheus(handler, prometheus_url)
+    stub_prometheus(api_app, handler)
 
     response = api_app.get("/api/status")
 
@@ -103,7 +104,7 @@ def test_api_status_prometheus_down(api_app, prometheus_url):
     ))
 
 
-def test_api_status_down_and_unknown(api_app, prometheus_url):
+def test_api_status_down_and_unknown(api_app):
     """The status should be degraded when a service is down, even if others are unknown."""
     def handler(request):
         query = request.url.params["query"]
@@ -111,14 +112,14 @@ def test_api_status_down_and_unknown(api_app, prometheus_url):
             return httpx.Response(500)
         return result(None if "wiki.taram.ca" in query else 1.0)
 
-    use_prometheus(handler, prometheus_url)
+    stub_prometheus(api_app, handler)
 
     response = api_app.get("/api/status")
 
     assert_that(response.json(), has_entries(status="degraded"))
 
 
-def test_api_status_availability_query(api_app, prometheus_url):
+def test_api_status_availability_query(api_app):
     """The availability query should fill the steps where the service has no series with 0."""
     queries = []
 
@@ -126,7 +127,7 @@ def test_api_status_availability_query(api_app, prometheus_url):
         queries.append(request.url.params["query"])
         return result(1.0)
 
-    use_prometheus(handler, prometheus_url)
+    stub_prometheus(api_app, handler)
 
     api_app.get("/api/status")
 
