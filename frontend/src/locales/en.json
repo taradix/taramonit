@@ -7,7 +7,8 @@
     "allOperational": "All Systems Operational",
     "operational": "Operational",
     "degradedPerformance": "Degraded Performance",
-    "down": "Down"
+    "down": "Down",
+    "unknown": "Unknown"
   },
   "loading": {
     "status": "Loading status..."
@@ -16,7 +17,8 @@
     "unableToLoad": "Unable to Load Status",
     "tryAgain": "Try Again",
     "failedToFetch": "Failed to fetch status",
-    "unknown": "Unknown error"
+    "unknown": "Unknown error",
+    "stale": "Couldn't refresh ({{error}}), so this is the last status."
   },
   "services": {
     "title": "Services",

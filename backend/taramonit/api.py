@@ -20,7 +20,7 @@ from prometheus_client.openmetrics.exposition import (
 )
 from pydantic import BaseModel
 
-from taramonit.prometheus import Prometheus
+from taramonit.prometheus import Prometheus, PrometheusError
 from taramonit.telemetry import (
     TelemetryMiddleware,
     setup_telemetry,
@@ -65,12 +65,12 @@ setup_telemetry(app, "api", "tempo:4317")
 
 class ServiceStatus(BaseModel):
     name: str
-    status: str  # "up" or "down"
+    status: str  # "up", "down" or "unknown"
     availability_24h: float | None = None
 
 
 class OverallStatus(BaseModel):
-    status: str  # "operational" or "degraded"
+    status: str  # "operational", "degraded" or "unknown"
     services: list[ServiceStatus]
 
 
@@ -98,27 +98,45 @@ SERVICES = {
 }
 
 
+def availability_query(query: str) -> str:
+    """Percentage of the last 24h that the query was 1, counting the steps without a series as 0."""
+    return f"avg_over_time((max({query}) or vector(0))[24h:]) * 100"
+
+
+async def get_service_status(prometheus: Prometheus, name: str, query: str) -> ServiceStatus:
+    """Get the status of a service, unknown when Prometheus can't tell."""
+    try:
+        up = await prometheus.query(query)
+        availability = await prometheus.query(availability_query(query))
+    except PrometheusError as e:
+        logger.warning("Failed to get the status of %(name)s: %(error)s", {
+            "name": name,
+            "error": e,
+        })
+        return ServiceStatus(name=name, status="unknown")
+
+    return ServiceStatus(
+        name=name,
+        status="up" if up else "down",
+        availability_24h=availability,
+    )
+
+
 @app.get("/api/status", response_model=OverallStatus)
 async def get_status(prometheus: PrometheusDep):
     """Get overall status of all services."""
-    results = await asyncio.gather(*(
-        prometheus.query(q)
-        for query in SERVICES.values()
-        for q in (query, f"avg_over_time(({query})[24h:]) * 100")
+    services = await asyncio.gather(*(
+        get_service_status(prometheus, name, query)
+        for name, query in SERVICES.items()
     ))
 
-    services = [
-        ServiceStatus(
-            name=name,
-            status="up" if status else "down",
-            availability_24h=availability,
-        )
-        for name, status, availability in zip(SERVICES, results[::2], results[1::2], strict=True)
-    ]
-
-    # Determine overall status
-    all_up = all(s.status == "up" for s in services)
-    overall_status = "operational" if all_up else "degraded"
+    statuses = {s.status for s in services}
+    if "down" in statuses:
+        overall_status = "degraded"
+    elif "unknown" in statuses:
+        overall_status = "unknown"
+    else:
+        overall_status = "operational"
 
     return OverallStatus(
         status=overall_status,

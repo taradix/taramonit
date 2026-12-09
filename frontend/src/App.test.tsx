@@ -100,6 +100,45 @@ describe('App', () => {
     expect(screen.getByText('Unknown error')).toBeInTheDocument()
   })
 
+  it('keeps the last status when a refresh fails', async () => {
+    const user = userEvent.setup({ delay: null })
+
+    globalThis.fetch = vi.fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve(stubStatusData),
+      } as Response)
+      .mockRejectedValueOnce(new Error('Network error'))
+
+    render(<App />)
+
+    await waitFor(() => {
+      expect(screen.getByText('Service 1')).toBeInTheDocument()
+    })
+
+    await user.click(screen.getByText('Refresh'))
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('Network error')
+    })
+    expect(screen.getByText('Service 1')).toBeInTheDocument()
+  })
+
+  it('displays error message when the response is not a status', async () => {
+    globalThis.fetch = vi.fn(() =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({}),
+      } as Response)
+    )
+
+    render(<App />)
+
+    await waitFor(() => {
+      expect(screen.getByText('Unable to Load Status')).toBeInTheDocument()
+    })
+  })
+
   it('refreshes data when onRefresh is called', async () => {
     const user = userEvent.setup({ delay: null })
 

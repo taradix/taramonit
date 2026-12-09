@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
+import { OverallStatus, ServiceStatus } from '../types'
 
 interface StatusBadgeProps {
-  status: 'operational' | 'degraded' | 'up' | 'down'
+  status: OverallStatus['status'] | ServiceStatus['status']
   large?: boolean
 }
 
@@ -25,6 +26,13 @@ function StatusBadge({ status, large = false }: StatusBadgeProps) {
           text: 'text-red-800',
           icon: '✗',
           label: status === 'degraded' ? t('status.degradedPerformance') : t('status.down')
+        }
+      default:
+        return {
+          bg: 'bg-gray-100',
+          text: 'text-gray-800',
+          icon: '?',
+          label: t('status.unknown')
         }
     }
   }

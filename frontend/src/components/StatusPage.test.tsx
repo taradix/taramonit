@@ -51,6 +51,20 @@ describe('StatusPage', () => {
     expect(screen.getByText('Try Again')).toBeInTheDocument()
   })
 
+  it('keeps the status and warns when a refresh fails', () => {
+    render(
+      <StatusPage
+        status={stubStatus}
+        loading={false}
+        error="Network error"
+        lastUpdated={mockLastUpdated}
+        onRefresh={() => {}}
+      />
+    )
+    expect(screen.getByText('Service 1')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Network error')
+  })
+
   it('calls onRefresh when Try Again button is clicked in error state', async () => {
     const user = userEvent.setup()
     const mockRefresh = vi.fn()

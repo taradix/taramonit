@@ -23,8 +23,11 @@ def api_app(prometheus, prometheus_url):
         "PROMETHEUS_URL": prometheus_url,
     }
 
-    with patch.dict(os.environ, env), TestClient(app) as client:
-        yield client
+    try:
+        with patch.dict(os.environ, env), TestClient(app) as client:
+            yield client
+    finally:
+        app.dependency_overrides.clear()
 
 
 @pytest.fixture

@@ -1,9 +1,10 @@
-import logging
-
+import httpx
 from attrs import define
 from httpx import AsyncClient
 
-logger = logging.getLogger(__name__)
+
+class PrometheusError(Exception):
+    """Raised when Prometheus fails or answers a query unexpectedly."""
 
 
 @define(frozen=True)
@@ -12,31 +13,24 @@ class Prometheus:
     http_client: AsyncClient
 
     async def query(self, query: str) -> float | None:
-        """Query Prometheus and return the first result value."""
-        response = await self.http_client.get(
-            "/api/v1/query",
-            params={"query": query}
-        )
-        if not response.is_success:
-            logger.info("Unexpected status code %(status_code)r for query: %(query)s", {
-                "status_code": response.status_code,
-                "query": query,
-            })
-            return None
+        """Query Prometheus and return the first result value, or None for an empty result.
 
-        data = response.json()
+        :raises PrometheusError: when Prometheus fails or answers unexpectedly.
+        """
+        try:
+            response = await self.http_client.get(
+                "/api/v1/query",
+                params={"query": query}
+            )
+            response.raise_for_status()
+            data = response.json()
+            status = data["status"]
+            result = data["data"]["result"]
+            value = float(result[0]["value"][1]) if result else None
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as e:
+            raise PrometheusError(f"{e!r} for query: {query}") from e
 
-        if data["status"] != "success":
-            logger.info("Unexpected status %(status)r for query: %(query)s", {
-                "status": data["status"],
-                "query": query,
-            })
-            return None
+        if status != "success":
+            raise PrometheusError(f"Unexpected status {status!r} for query: {query}")
 
-        if not data["data"]["result"]:
-            logger.info("Empty result for query: %(query)s", {
-                "query": query,
-            })
-            return None
-
-        return float(data["data"]["result"][0]["value"][1])
+        return value
