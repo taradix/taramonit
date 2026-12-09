@@ -124,11 +124,14 @@ describe('App', () => {
     expect(screen.getByText('Service 1')).toBeInTheDocument()
   })
 
-  it('displays error message when the response is not a status', async () => {
+  it.each([
+    ['not a status', {}],
+    ['a status with a malformed service', { status: 'operational', services: [{}] }],
+  ])('displays error message when the response is %s', async (_, body) => {
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
         ok: true,
-        json: () => Promise.resolve({}),
+        json: () => Promise.resolve(body),
       } as Response)
     )
 

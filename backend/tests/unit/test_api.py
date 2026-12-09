@@ -74,6 +74,20 @@ def test_api_status_prometheus_failure(api_app, prometheus_url):
     ))
 
 
+def test_api_status_availability_failure(api_app, prometheus_url):
+    """A service whose availability Prometheus fails to answer for should be unknown."""
+    use_prometheus(
+        lambda request: httpx.Response(500) if "avg_over_time" in request.url.params["query"] else result(1.0),
+        prometheus_url,
+    )
+
+    response = api_app.get("/api/status")
+
+    assert_that(response.json(), has_entries(
+        services=only_contains(has_entries(status="unknown")),
+    ))
+
+
 def test_api_status_prometheus_down(api_app, prometheus_url):
     """The status should be unknown, not an error, when Prometheus can't be reached."""
     def handler(request):
@@ -104,8 +118,8 @@ def test_api_status_down_and_unknown(api_app, prometheus_url):
     assert_that(response.json(), has_entries(status="degraded"))
 
 
-def test_api_status_availability_counts_missing_steps(api_app, prometheus_url):
-    """The availability should count the steps where the service has no series as down."""
+def test_api_status_availability_query(api_app, prometheus_url):
+    """The availability query should fill the steps where the service has no series with 0."""
     queries = []
 
     def handler(request):

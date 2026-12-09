@@ -3,7 +3,7 @@ import logging
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Annotated
+from typing import Annotated, Literal
 
 import httpx
 from fastapi import (
@@ -65,12 +65,12 @@ setup_telemetry(app, "api", "tempo:4317")
 
 class ServiceStatus(BaseModel):
     name: str
-    status: str  # "up", "down" or "unknown"
+    status: Literal["up", "down", "unknown"]
     availability_24h: float | None = None
 
 
 class OverallStatus(BaseModel):
-    status: str  # "operational", "degraded" or "unknown"
+    status: Literal["operational", "degraded", "unknown"]
     services: list[ServiceStatus]
 
 
@@ -106,8 +106,10 @@ def availability_query(query: str) -> str:
 async def get_service_status(prometheus: Prometheus, name: str, query: str) -> ServiceStatus:
     """Get the status of a service, unknown when Prometheus can't tell."""
     try:
-        up = await prometheus.query(query)
-        availability = await prometheus.query(availability_query(query))
+        up, availability = await asyncio.gather(
+            prometheus.query(query),
+            prometheus.query(availability_query(query)),
+        )
     except PrometheusError as e:
         logger.warning("Failed to get the status of %(name)s: %(error)s", {
             "name": name,
