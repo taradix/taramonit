@@ -73,6 +73,7 @@ scrape_configs:
     params:
       'match[]':
         - '{job=~"blackbox-.*|nginx"}'
+        - 'pg_up'
         - 'up'
     static_configs:
       - targets: ['taralists-prometheus:9090']
@@ -83,6 +84,7 @@ scrape_configs:
     params:
       'match[]':
         - '{job=~"blackbox-.*|nginx"}'
+        - 'pg_up'
         - 'up'
     static_configs:
       - targets: ['taramid-prometheus:9090']
@@ -95,6 +97,7 @@ scrape_configs:
         - '{job=~"blackbox-.*|dovecot|rspamd|postfix"}'
         - 'dovecot_build_info'
         - 'rspamd_info'
+        - 'mysql_up'
         - 'up'
     static_configs:
       - targets: ['taramail-prometheus:9090']
@@ -115,6 +118,7 @@ scrape_configs:
     params:
       'match[]':
         - '{job=~"blackbox-.*"}'
+        - 'pg_up'
         - 'up'
     static_configs:
       - targets: ['tarawiki-prometheus:9090']

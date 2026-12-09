@@ -18,6 +18,15 @@ groups:
       summary: "Target down (job={{ $labels.job }}, instance={{ $labels.instance }})"
       description: "Prometheus cannot scrape {{ $labels.job }} on {{ $labels.instance }} for 5m."
 
+  - alert: DatabaseDown
+    expr: pg_up == 0 or mysql_up == 0
+    for: 5m
+    labels:
+      severity: page
+    annotations:
+      summary: "Database down (cluster={{ $labels.cluster }})"
+      description: "The {{ $labels.job }} exporter on {{ $labels.cluster }} cannot reach its database for 5m."
+
   - alert: ProbeFailed
     expr: probe_success == 0
     for: 5m
