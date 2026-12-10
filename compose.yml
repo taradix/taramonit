@@ -136,7 +136,7 @@ services:
       - GF_AUTH_SIGNOUT_REDIRECT_URL=https://id.taram.ca/auth/realms/taram/protocol/openid-connect/logout?client_id=grafana&post_logout_redirect_uri=https%3A%2F%2F${SERVER_HOSTNAME}%2Fgrafana%2Flogin
       - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/_home/home.json
       - GF_PLUGINS_PREINSTALL=grafana-piechart-panel,grafana-clock-panel,grafana-lokioperational-app
-      - GF_SECURITY_ADMIN_PASSWORD=${GF_ADMIN_PASS:?set GF_ADMIN_PASS in .env}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_ADMIN_PASS:?}
       - GF_SERVER_DOMAIN=${SERVER_HOSTNAME}
       - GF_SERVER_ROOT_URL=https://${SERVER_HOSTNAME}/grafana/
       - GF_SERVER_HTTP_PORT=3000
