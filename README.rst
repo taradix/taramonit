@@ -1,14 +1,26 @@
-taraMonit
+TaraMonit
 =========
 
-.. image:: https://github.com/taradix/taramonit/workflows/test/badge.svg
-       :target: https://github.com/taradix/taramonit/actions
-.. image:: https://github.com/taradix/taramonit/workflows/server-deploy/badge.svg
-       :target: https://status.taram.ca
+.. image:: https://github.com/taradix/taramonit/actions/workflows/test.yml/badge.svg
+   :target: https://github.com/taradix/taramonit/actions/workflows/test.yml
+   :alt: Test
 
-Status page.
+Service monitoring with status page and alerts.
 
 Setup
 -----
 
-docker compose run --rm -p 80:80 -p 443:443 certbot certonly --standalone --non-interactive --agree-tos --deploy-hook /deploy-hook.sh -d status.taram.ca
+Copy ``.env.example`` to ``.env`` and fill in the values:
+
+.. code-block:: text
+
+    cp .env.example .env
+
+Issue the first certificate, as described in `taracert
+<https://github.com/taradix/taracert#first-certificate>`_.
+
+Deploy:
+
+.. code-block:: text
+
+    make deploy
