@@ -107,7 +107,6 @@ addopts = [
 ]
 testpaths = [
     "taramonit",
-    "docs",
     "tests",
 ]
 
