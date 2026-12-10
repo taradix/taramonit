@@ -109,6 +109,7 @@ services:
 
   grafana:
     image: grafana/grafana:12.4.0-20047394513
+    entrypoint: ['sh', '-c', ': "$${GF_SECURITY_ADMIN_PASSWORD:?}"; exec /run.sh']
     depends_on:
       prometheus:
         condition: service_started
@@ -121,7 +122,7 @@ services:
       - GF_AUTH_ANONYMOUS_ENABLED=false
       - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/_home/home.json
       - GF_PLUGINS_PREINSTALL=grafana-piechart-panel,grafana-clock-panel,grafana-lokioperational-app
-      - GF_SECURITY_ADMIN_PASSWORD=${GF_ADMIN_PASS:?}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_ADMIN_PASS}
       - GF_SERVER_DOMAIN=${SERVER_HOSTNAME}
       - GF_SERVER_ROOT_URL=https://${SERVER_HOSTNAME}/grafana/
       - GF_SERVER_HTTP_PORT=3000
