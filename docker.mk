@@ -5,7 +5,7 @@
 COMPOSE_FILE := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))compose.yml)
 
 # The image compose.yml pins for a service.
-IMAGE = $(or $(shell SERVER_HOSTNAME=check GF_ADMIN_PASS=check docker compose -f $(COMPOSE_FILE) config --format json | jq -r '.services["$(1)"].image // empty'),$(error No image for $(1) in compose.yml))
+IMAGE = $(or $(shell SERVER_HOSTNAME=check GRAFANA_ADMIN_PASSWORD=check docker compose -f $(COMPOSE_FILE) config --format json | jq -r '.services["$(1)"].image // empty'),$(error No image for $(1) in compose.yml))
 
 VALIDATE := docker run --rm --quiet
 
