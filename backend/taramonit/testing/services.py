@@ -14,7 +14,7 @@ def env_vars():
     return {
         "CERT_SELF_SIGNED": "1",
         "SERVER_HOSTNAME": "test.local",
-        "GF_ADMIN_PASS": "test",
+        "GRAFANA_ADMIN_PASSWORD": "test",
         "TELEGRAM_BOT_TOKEN": "test",
         "TELEGRAM_CHAT_ID": "1",
     }
