@@ -3,7 +3,7 @@
 import socket
 import ssl
 
-from hamcrest import assert_that, contains_string, has_entries, has_properties, only_contains
+from hamcrest import assert_that, contains_string, has_entries, has_key, has_properties, is_not, only_contains
 from httpx import Client, get, post
 
 
@@ -73,3 +73,31 @@ def test_nginx_status(nginx_service):
         status_code=200,
         text=contains_string("Active connections"),
     ))
+
+
+def test_nginx_sets_hsts_with_preload(nginx_client):
+    response = nginx_client.get("/")
+
+    assert_that(response.headers, has_entries({
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    }))
+
+
+def test_nginx_sets_csp_on_the_app(nginx_client):
+    response = nginx_client.get("/")
+
+    assert_that(response.headers, has_entries({
+        "content-security-policy": contains_string("default-src 'self'"),
+    }))
+
+
+def test_nginx_omits_csp_on_grafana(nginx_client):
+    response = nginx_client.get("/grafana/")
+
+    assert_that(response.headers, is_not(has_key("content-security-policy")))
+
+
+def test_nginx_omits_deprecated_xss_protection(nginx_client):
+    response = nginx_client.get("/")
+
+    assert_that(response.headers, is_not(has_key("x-xss-protection")))
