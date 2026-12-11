@@ -2,6 +2,8 @@
 
 import socket
 import ssl
+import subprocess
+import time
 
 from hamcrest import assert_that, contains_string, has_entries, has_key, has_properties, is_not, only_contains
 from httpx import Client, get, post
@@ -101,3 +103,36 @@ def test_nginx_omits_deprecated_xss_protection(nginx_client):
     response = nginx_client.get("/")
 
     assert_that(response.headers, is_not(has_key("x-xss-protection")))
+
+
+def _served_cert(ip):
+    context = ssl._create_unverified_context()  # noqa: S323
+    with socket.create_connection((ip, 443), timeout=10) as sock, context.wrap_socket(sock) as tls:
+        return tls.getpeercert(binary_form=True)
+
+
+def test_nginx_reloads_on_cert_change(nginx_service, compose_server):
+    """nginx should pick up a rotated certificate without a Docker-socket signal."""
+    before = _served_cert(nginx_service.ip)
+
+    # Overwrite the served certificate directly on the shared volume, bypassing
+    # the deploy-hook, so only the in-container watcher can trigger the reload.
+    rotate = (
+        "openssl req -x509 -newkey rsa:2048 -nodes -days 1 "
+        "-subj /CN=rotated.test.local "
+        "-keyout /etc/letsencrypt/live/privkey.pem "
+        "-out /etc/letsencrypt/live/fullchain.pem"
+    )
+    subprocess.run(
+        ["docker", "exec", compose_server.full_name("certbot"), "sh", "-c", rotate],
+        check=True,
+        capture_output=True,
+    )
+
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        if _served_cert(nginx_service.ip) != before:
+            return
+        time.sleep(1)
+
+    raise AssertionError("nginx did not reload after the certificate changed")

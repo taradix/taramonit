@@ -13,6 +13,7 @@ def env_vars():
     """Environment variables for the services."""
     return {
         "CERT_SELF_SIGNED": "1",
+        "CERT_RELOAD_INTERVAL": "1",
         "SERVER_HOSTNAME": "test.local",
         "GRAFANA_ADMIN_PASSWORD": "test",
         "TELEGRAM_BOT_TOKEN": "test",
