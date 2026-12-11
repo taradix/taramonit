@@ -15,7 +15,7 @@ distributor:
 
 backend_worker:
   compaction:
-    block_retention: 720h
+    block_retention: 168h
 
 storage:
   trace:

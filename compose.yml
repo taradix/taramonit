@@ -153,7 +153,7 @@ services:
       - '-ingester.min-ready-duration=0s'
       - '-compactor.retention-enabled=true'
       - '-compactor.delete-request-store=filesystem'
-      - '-store.retention=30d'
+      - '-store.retention=7d'
     restart: always
 
   nginx:
