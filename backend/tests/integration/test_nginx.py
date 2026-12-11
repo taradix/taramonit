@@ -2,11 +2,11 @@
 
 import socket
 import ssl
-import subprocess
 import time
 
 from hamcrest import assert_that, contains_string, has_entries, has_key, has_properties, is_not, only_contains
 from httpx import Client, get, post
+from pytest_xdocker.docker import docker
 
 
 def test_nginx_redirects_http_to_https(nginx_service):
@@ -111,7 +111,7 @@ def _served_cert(ip):
         return tls.getpeercert(binary_form=True)
 
 
-def test_nginx_reloads_on_cert_change(nginx_service, compose_server):
+def test_nginx_reloads_on_cert_change(nginx_service):
     """nginx should pick up a rotated certificate without a Docker-socket signal."""
     before = _served_cert(nginx_service.ip)
 
@@ -123,11 +123,8 @@ def test_nginx_reloads_on_cert_change(nginx_service, compose_server):
         "-keyout /etc/letsencrypt/live/privkey.pem "
         "-out /etc/letsencrypt/live/fullchain.pem"
     )
-    subprocess.run(
-        ["docker", "exec", compose_server.full_name("certbot"), "sh", "-c", rotate],
-        check=True,
-        capture_output=True,
-    )
+    certbot = nginx_service.name.replace("-nginx-1", "-certbot-1")
+    docker.exec_(certbot).with_command("sh", "-c", rotate).execute()
 
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
