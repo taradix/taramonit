@@ -111,7 +111,7 @@ def _served_cert(ip):
         return tls.getpeercert(binary_form=True)
 
 
-def test_nginx_reloads_on_cert_change(nginx_service):
+def test_nginx_reloads_on_cert_change(nginx_service, certbot_service):
     """nginx should pick up a rotated certificate without a Docker-socket signal."""
     before = _served_cert(nginx_service.ip)
 
@@ -123,7 +123,6 @@ def test_nginx_reloads_on_cert_change(nginx_service):
         "-keyout /etc/letsencrypt/live/privkey.pem "
         "-out /etc/letsencrypt/live/fullchain.pem"
     )
-    certbot = nginx_service.name.replace("-nginx-1", "-certbot-1")
-    docker.exec_(certbot).with_command("sh", "-c", rotate).execute()
+    docker.exec_(certbot_service.name).with_command("sh", "-c", rotate).execute()
 
     retry(_served_cert, nginx_service.ip).until(is_not(equal_to(before)))
