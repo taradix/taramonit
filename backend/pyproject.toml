@@ -34,6 +34,7 @@ test = [
 
 check = [
     "deptry>=0.25.1,<1.0.0",
+    "import-linter>=2.18,<3.0.0",
     "ruff>=0.15.0,<1.0.0",
     "taramonit[test]",
 ]
@@ -52,6 +53,15 @@ build-backend = "hatchling.build"
 [tool.deptry]
 exclude = ['\.venv']
 ignore = ["DEP002"]
+
+[tool.importlinter]
+root_package = "taramonit"
+
+[[tool.importlinter.contracts]]
+name = "Production code doesn't import taramonit.testing"
+type = "forbidden"
+source_modules = ["taramonit"]
+forbidden_modules = ["taramonit.testing"]
 
 [tool.ruff]
 target-version = "py313"
