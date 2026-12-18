@@ -227,6 +227,7 @@ services:
       taramux:
       tarameteo:
       taramid:
+      tararchive:
       tarawiki:
       default:
         aliases:
@@ -267,6 +268,7 @@ networks:
   tarameteo:
   taramid:
   taramux:
+  tararchive:
   tarawiki:
 
 volumes:

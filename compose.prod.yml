@@ -52,6 +52,9 @@ networks:
   taramux:
     external: true
     name: taramux_default
+  tararchive:
+    external: true
+    name: tararchive_default
   tarawiki:
     external: true
     name: tarawiki_default

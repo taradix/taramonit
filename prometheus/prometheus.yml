@@ -112,6 +112,17 @@ scrape_configs:
     static_configs:
       - targets: ['tarameteo-prometheus:9090']
 
+  - job_name: 'federate-tararchive'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job="borg"}'
+    static_configs:
+      - targets: ['tararchive-prometheus:9090']
+        labels:
+          host: bender
+
   - job_name: 'federate-tarawiki'
     honor_labels: true
     metrics_path: '/federate'
