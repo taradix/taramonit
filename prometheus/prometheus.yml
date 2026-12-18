@@ -52,12 +52,6 @@ scrape_configs:
       - target_label: __address__
         replacement: taramonit-blackbox-exporter:9115
 
-  - job_name: 'borg'
-    static_configs:
-      - targets: ['tararchive-borg-exporter:9996']
-        labels:
-          host: bender
-
   - job_name: 'cadvisor'
     static_configs:
       - targets: ['taramonit-cadvisor:8080']
@@ -68,15 +62,10 @@ scrape_configs:
     metrics_path: '/federate'
     params:
       'match[]':
-        - '{job=~"blackbox-.*|borg|jetson|nginx|node"}'
+        - '{job=~"blackbox-.*|jetson|nginx|node"}'
         - 'up'
     static_configs:
       - targets: ['192.168.86.20:9090']
-    metric_relabel_configs:
-      - source_labels: [job]
-        regex: borg
-        target_label: host
-        replacement: nibbler
 
   - job_name: 'federate-taralists'
     honor_labels: true
@@ -122,6 +111,20 @@ scrape_configs:
         - 'up'
     static_configs:
       - targets: ['tarameteo-prometheus:9090']
+
+  - job_name: 'federate-tararchive'
+    honor_labels: true
+    metrics_path: '/federate'
+    params:
+      'match[]':
+        - '{job="borg"}'
+    static_configs:
+      - targets: ['tararchive-prometheus:9090']
+        labels:
+          host: bender
+      - targets: ['192.168.86.20:9091']
+        labels:
+          host: nibbler
 
   - job_name: 'federate-tarawiki'
     honor_labels: true
