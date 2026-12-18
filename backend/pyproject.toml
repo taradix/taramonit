@@ -17,6 +17,7 @@ dependencies = [
     "opentelemetry-instrumentation-logging>=0.60b1,<0.61",
     "prometheus-client>=0.27.0,<0.28.0",
     "pydantic[email]>=2.12.3,<3.0.0",
+    "starlette>=1.10.0,<2.0.0",
     "uvicorn[standard]>=0.34.0,<1.0.0",
 ]
 
@@ -32,7 +33,10 @@ test = [
 ]
 
 check = [
+    "deptry>=0.25.1,<1.0.0",
+    "import-linter>=2.18,<3.0.0",
     "ruff>=0.15.0,<1.0.0",
+    "taramonit[test]",
 ]
 
 [project.entry-points."pytest11"]
@@ -45,6 +49,19 @@ Repository = "https://github.com/taradix/taramonit"
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
+
+[tool.deptry]
+exclude = ['\.venv']
+ignore = ["DEP002"]
+
+[tool.importlinter]
+root_package = "taramonit"
+
+[[tool.importlinter.contracts]]
+name = "Production code doesn't import taramonit.testing"
+type = "forbidden"
+source_modules = ["taramonit"]
+forbidden_modules = ["taramonit.testing"]
 
 [tool.ruff]
 target-version = "py313"
