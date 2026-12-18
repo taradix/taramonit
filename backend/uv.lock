@@ -939,7 +939,13 @@ dependencies = [
 
 [package.optional-dependencies]
 check = [
+    { name = "coverage" },
     { name = "deptry" },
+    { name = "pyhamcrest" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-unique" },
+    { name = "pytest-xdocker" },
     { name = "ruff" },
 ]
 test = [
@@ -970,6 +976,7 @@ requires-dist = [
     { name = "pytest-xdocker", marker = "extra == 'test'", specifier = ">=0.5.1,<1.0.0" },
     { name = "ruff", marker = "extra == 'check'", specifier = ">=0.15.0,<1.0.0" },
     { name = "starlette", specifier = ">=1.10.0,<2.0.0" },
+    { name = "taramonit", extras = ["test"], marker = "extra == 'check'" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.34.0,<1.0.0" },
 ]
 provides-extras = ["test", "check"]
