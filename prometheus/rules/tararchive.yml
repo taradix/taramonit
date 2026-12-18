@@ -1,0 +1,10 @@
+groups:
+- name: tararchive
+  rules:
+  - alert: BackupMissing
+    expr: time() - borg_last_backup_timestamp > 26 * 3600
+    labels:
+      severity: page
+    annotations:
+      summary: "No backup of {{ $labels.project }} from {{ $labels.source }} on {{ $labels.host }}"
+      description: "{{ $labels.host }} hasn't received a backup of {{ $labels.project }} from {{ $labels.source }} for 26h; backups run daily."

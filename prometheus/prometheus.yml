@@ -52,6 +52,12 @@ scrape_configs:
       - target_label: __address__
         replacement: taramonit-blackbox-exporter:9115
 
+  - job_name: 'borg'
+    static_configs:
+      - targets: ['tararchive-borg-exporter:9996']
+        labels:
+          host: bender
+
   - job_name: 'cadvisor'
     static_configs:
       - targets: ['taramonit-cadvisor:8080']
@@ -62,7 +68,7 @@ scrape_configs:
     metrics_path: '/federate'
     params:
       'match[]':
-        - '{job=~"blackbox-.*|jetson|nginx|node"}'
+        - '{job=~"blackbox-.*|borg|jetson|nginx|node"}'
         - 'up'
     static_configs:
       - targets: ['192.168.86.20:9090']
