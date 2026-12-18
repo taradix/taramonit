@@ -1,11 +1,15 @@
 apiVersion: 1
 
+deleteDatasources:
+  - name: taramonit
+    orgId: 1
+
 datasources:
   - name: Alertmanager
     type: alertmanager
     access: proxy
     uid: alertmanager
-    url: http://taramonit-alertmanager:9093
+    url: http://tarapulse-alertmanager:9093
     editable: false
     jsonData:
       implementation: prometheus
@@ -15,7 +19,7 @@ datasources:
     type: loki
     access: proxy
     uid: loki
-    url: http://taramonit-loki:3100
+    url: http://tarapulse-loki:3100
     editable: false
     jsonData:
       derivedFields:
@@ -29,7 +33,7 @@ datasources:
     type: tempo
     access: proxy
     uid: tempo
-    url: http://taramonit-tempo:3200
+    url: http://tarapulse-tempo:3200
     editable: false
     jsonData:
       nodeGraph:
@@ -85,17 +89,6 @@ datasources:
       httpMethod: GET
       timeInterval: 30s
 
-  - name: taramonit
-    type: prometheus
-    access: proxy
-    uid: taramonit-prometheus
-    url: http://taramonit-prometheus:9090
-    isDefault: true
-    editable: false
-    jsonData:
-      httpMethod: GET
-      timeInterval: 30s
-
   - name: taramux
     type: prometheus
     access: proxy
@@ -111,6 +104,17 @@ datasources:
     access: proxy
     uid: tarameteo-prometheus
     url: http://tarameteo-prometheus:9090
+    editable: false
+    jsonData:
+      httpMethod: GET
+      timeInterval: 30s
+
+  - name: tarapulse
+    type: prometheus
+    access: proxy
+    uid: tarapulse-prometheus
+    url: http://tarapulse-prometheus:9090
+    isDefault: true
     editable: false
     jsonData:
       httpMethod: GET

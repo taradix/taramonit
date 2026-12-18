@@ -3,4 +3,4 @@
 !log-config.*
 !pyproject.toml
 !uv.lock
-!taramonit
+!tarapulse

@@ -574,7 +574,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "taramonit-prometheus"
+        "uid": "tarapulse-prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -662,7 +662,7 @@
           "refId": "A"
         }
       ],
-      "title": "Taramonit Services",
+      "title": "Tarapulse Services",
       "transformations": [
         {
           "id": "organize",
@@ -781,7 +781,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "taramonit-prometheus"
+        "uid": "tarapulse-prometheus"
       },
       "fieldConfig": {
         "defaults": {

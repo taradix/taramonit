@@ -1,8 +1,8 @@
-TaraMonit
+TaraPulse
 =========
 
-.. image:: https://github.com/taradix/taramonit/actions/workflows/test.yml/badge.svg
-   :target: https://github.com/taradix/taramonit/actions/workflows/test.yml
+.. image:: https://github.com/taradix/tarapulse/actions/workflows/test.yml/badge.svg
+   :target: https://github.com/taradix/tarapulse/actions/workflows/test.yml
    :alt: Test
 
 Service monitoring with status page and alerts.

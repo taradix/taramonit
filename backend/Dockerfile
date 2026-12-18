@@ -21,7 +21,7 @@ RUN uv sync --frozen
 
 FROM base AS runtime
 # Links the ghcr package to the repository.
-LABEL org.opencontainers.image.source=https://github.com/taradix/taramonit
+LABEL org.opencontainers.image.source=https://github.com/taradix/tarapulse
 
 EXPOSE 80
 

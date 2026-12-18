@@ -2,7 +2,7 @@
 
 import httpx
 
-from taramonit.prometheus import Prometheus
+from tarapulse.prometheus import Prometheus
 
 
 def stub_prometheus(handler) -> Prometheus:

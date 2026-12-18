@@ -51,8 +51,8 @@ Clone the repository and install the environment:
 
 .. code-block:: text
 
-    git clone https://github.com/taradix/taramonit.git
-    cd taramonit
+    git clone https://github.com/taradix/tarapulse.git
+    cd tarapulse
     make setup
 
 .. _Git: https://git-scm.com/downloads

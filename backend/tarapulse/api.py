@@ -20,8 +20,8 @@ from prometheus_client.openmetrics.exposition import (
 )
 from pydantic import BaseModel
 
-from taramonit.prometheus import Prometheus, PrometheusError
-from taramonit.telemetry import (
+from tarapulse.prometheus import Prometheus, PrometheusError
+from tarapulse.telemetry import (
     TelemetryMiddleware,
     setup_telemetry,
 )
