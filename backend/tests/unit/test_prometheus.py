@@ -4,8 +4,8 @@ import httpx
 import pytest
 from hamcrest import assert_that, equal_to
 
-from taramonit.prometheus import PrometheusError
-from taramonit.testing.prometheus import stub_prometheus
+from tarapulse.prometheus import PrometheusError
+from tarapulse.testing.prometheus import stub_prometheus
 
 
 def respond(status_code=200, **json):

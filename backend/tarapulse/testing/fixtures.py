@@ -6,11 +6,11 @@ from unittest.mock import patch
 import pytest
 from fastapi.testclient import TestClient
 
-from taramonit.api import (
+from tarapulse.api import (
     app,
     get_prometheus,
 )
-from taramonit.testing.prometheus import query_result, stub_prometheus
+from tarapulse.testing.prometheus import query_result, stub_prometheus
 
 
 @pytest.fixture

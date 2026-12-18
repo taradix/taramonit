@@ -3,7 +3,7 @@
 # enables them for every docker compose command, make deploy included:
 #
 #   COMPOSE_FILE=compose.yml:compose.prod.yml
-name: taramonit
+name: tarapulse
 
 services:
   nginx:
@@ -31,7 +31,7 @@ services:
 networks:
   default:
     driver_opts:
-      com.docker.network.bridge.name: br-taramonit
+      com.docker.network.bridge.name: br-tarapulse
     enable_ipv6: true
     ipam:
       driver: default

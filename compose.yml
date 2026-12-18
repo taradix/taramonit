@@ -1,7 +1,7 @@
 # Safe anywhere: development and tests use this file alone, building the
 # images from source. Production adds its overrides with COMPOSE_FILE in
 # its .env.
-name: taramonit-dev
+name: tarapulse-dev
 
 include:
   - path: ./taracert/compose.yml
@@ -18,7 +18,7 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-alertmanager
+          - tarapulse-alertmanager
     command:
       - --config.file=/etc/alertmanager/alertmanager.yml
       - --storage.path=/alertmanager
@@ -36,12 +36,12 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-alloy
+          - tarapulse-alloy
     command: [ "run", "/etc/alloy/config.river", "--storage.path=/var/lib/alloy/data" ]
     restart: always
 
   api:
-    image: ghcr.io/taradix/taramonit-backend:${IMAGE_TAG:-dev}
+    image: ghcr.io/taradix/tarapulse-backend:${IMAGE_TAG:-dev}
     build: backend
     depends_on:
       prometheus:
@@ -51,9 +51,9 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-api
+          - tarapulse-api
     command: >
-      sh -c "exec uvicorn --host=0.0.0.0 --port=80 taramonit.api:app --log-config=/app/log-config.yaml"
+      sh -c "exec uvicorn --host=0.0.0.0 --port=80 tarapulse.api:app --log-config=/app/log-config.yaml"
     restart: always
     healthcheck:
       test: [ "CMD", "python", "-c", "import socket; import sys; s=socket.socket(); s.settimeout(1); sys.exit(s.connect_ex(('localhost',80))>0)" ]
@@ -65,8 +65,8 @@ services:
     develop:
       watch:
         - action: sync+restart
-          path: ./backend/taramonit
-          target: /app/taramonit
+          path: ./backend/tarapulse
+          target: /app/tarapulse
 
   blackbox-exporter:
     image: prom/blackbox-exporter:v0.30.0
@@ -75,7 +75,7 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-blackbox-exporter
+          - tarapulse-blackbox-exporter
     restart: always
 
   cadvisor:
@@ -89,7 +89,7 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-cadvisor
+          - tarapulse-cadvisor
     command:
       - '--docker_only=true'
       - '--enable_metrics=cpu,memory,network'
@@ -99,12 +99,12 @@ services:
     privileged: true
 
   frontend:
-    image: ghcr.io/taradix/taramonit-frontend:${IMAGE_TAG:-dev}
+    image: ghcr.io/taradix/tarapulse-frontend:${IMAGE_TAG:-dev}
     build: frontend
     networks:
       default:
         aliases:
-          - taramonit-frontend
+          - tarapulse-frontend
     restart: always
 
   grafana:
@@ -137,7 +137,7 @@ services:
       tarawiki:
       default:
         aliases:
-          - taramonit-grafana
+          - tarapulse-grafana
     restart: always
 
   loki:
@@ -147,7 +147,7 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-loki
+          - tarapulse-loki
     command:
       - '-config.file=/etc/loki/local-config.yaml'
       - '-ingester.min-ready-duration=0s'
@@ -180,7 +180,7 @@ services:
       tarawiki:
       default:
         aliases:
-          - taramonit-nginx
+          - tarapulse-nginx
     restart: always
 
   nginx-exporter:
@@ -191,9 +191,9 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-nginx-exporter
+          - tarapulse-nginx-exporter
     command:
-      - '-nginx.scrape-uri=http://taramonit-nginx:8080/nginx_status'
+      - '-nginx.scrape-uri=http://tarapulse-nginx:8080/nginx_status'
     restart: always
 
   node-exporter:
@@ -205,7 +205,7 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-node-exporter
+          - tarapulse-node-exporter
     command:
       - '--path.rootfs=/host'
       - '--path.procfs=/host/proc'
@@ -231,7 +231,7 @@ services:
       tarawiki:
       default:
         aliases:
-          - taramonit-prometheus
+          - tarapulse-prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
@@ -251,7 +251,7 @@ services:
     networks:
       default:
         aliases:
-          - taramonit-tempo
+          - tarapulse-tempo
     command:
       - '-config.file=/etc/tempo.yml'
       - '--target=all'

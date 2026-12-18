@@ -9,8 +9,8 @@ from hamcrest import (
     only_contains,
 )
 
-from taramonit.api import get_prometheus
-from taramonit.testing.prometheus import query_result, stub_prometheus
+from tarapulse.api import get_prometheus
+from tarapulse.testing.prometheus import query_result, stub_prometheus
 
 
 def use_stub_prometheus(api_app, handler):
