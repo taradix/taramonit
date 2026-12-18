@@ -122,9 +122,6 @@ scrape_configs:
       - targets: ['tararchive-prometheus:9090']
         labels:
           host: bender
-      - targets: ['192.168.86.20:9091']
-        labels:
-          host: nibbler
 
   - job_name: 'federate-tarawiki'
     honor_labels: true
