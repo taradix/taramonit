@@ -109,6 +109,7 @@ services:
 
   grafana:
     image: grafana/grafana:12.4.0-20047394513
+    entrypoint: ['sh', '-c', ': "$${GF_SECURITY_ADMIN_PASSWORD:?}"; exec /run.sh']
     depends_on:
       prometheus:
         condition: service_started
@@ -137,7 +138,6 @@ services:
       default:
         aliases:
           - taramonit-grafana
-    entrypoint: [ 'sh', '-c', ': "$${GF_SECURITY_ADMIN_PASSWORD:?}"; exec /run.sh' ]
     restart: always
 
   loki:
