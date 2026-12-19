@@ -1,5 +1,21 @@
 apiVersion: 1
 
+deleteDatasources:
+  - name: tarachat
+    orgId: 1
+  - name: taralists
+    orgId: 1
+  - name: taramail
+    orgId: 1
+  - name: taramid
+    orgId: 1
+  - name: taramux
+    orgId: 1
+  - name: tarameteo
+    orgId: 1
+  - name: tarawiki
+    orgId: 1
+
 datasources:
   - name: Alertmanager
     type: alertmanager
@@ -43,84 +59,12 @@ datasources:
           - key: service.name
             value: compose_service
 
-  - name: tarachat
-    type: prometheus
-    access: proxy
-    uid: tarachat-prometheus
-    url: http://192.168.86.20:9090
-    editable: false
-    jsonData:
-      httpMethod: GET
-      timeInterval: 30s
-
-  - name: taralists
-    type: prometheus
-    access: proxy
-    uid: taralists-prometheus
-    url: http://taralists-prometheus:9090
-    editable: false
-    jsonData:
-      httpMethod: GET
-      timeInterval: 30s
-
-  - name: taramail
-    type: prometheus
-    access: proxy
-    uid: taramail-prometheus
-    url: http://taramail-prometheus:9090
-    editable: false
-    jsonData:
-      exemplarTraceIdDestinations:
-        - datasourceUid: tempo
-          name: TraceID
-      httpMethod: POST
-
-  - name: taramid
-    type: prometheus
-    access: proxy
-    uid: taramid-prometheus
-    url: http://taramid-prometheus:9090
-    editable: false
-    jsonData:
-      httpMethod: GET
-      timeInterval: 30s
-
-  - name: taramux
-    type: prometheus
-    access: proxy
-    uid: taramux-prometheus
-    url: http://taramux-prometheus:9090
-    editable: false
-    jsonData:
-      httpMethod: GET
-      timeInterval: 30s
-
-  - name: tarameteo
-    type: prometheus
-    access: proxy
-    uid: tarameteo-prometheus
-    url: http://tarameteo-prometheus:9090
-    editable: false
-    jsonData:
-      httpMethod: GET
-      timeInterval: 30s
-
   - name: tarapulse
     type: prometheus
     access: proxy
     uid: tarapulse-prometheus
     url: http://tarapulse-prometheus:9090
     isDefault: true
-    editable: false
-    jsonData:
-      httpMethod: GET
-      timeInterval: 30s
-
-  - name: tarawiki
-    type: prometheus
-    access: proxy
-    uid: tarawiki-prometheus
-    url: http://tarawiki-prometheus:9090
     editable: false
     jsonData:
       httpMethod: GET

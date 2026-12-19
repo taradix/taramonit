@@ -37,15 +37,9 @@ networks:
       driver: default
       config:
         - subnet: ${IPV4_NETWORK:-172.22.1}.0/24
-  taralists:
-    external: true
-    name: taralists_default
   taramail:
     external: true
     name: taramail_default
-  tarameteo:
-    external: true
-    name: tarameteo_default
   taramid:
     external: true
     name: taramid_default
