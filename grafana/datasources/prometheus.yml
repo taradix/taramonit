@@ -1,21 +1,5 @@
 apiVersion: 1
 
-deleteDatasources:
-  - name: tarachat
-    orgId: 1
-  - name: taralists
-    orgId: 1
-  - name: taramail
-    orgId: 1
-  - name: taramid
-    orgId: 1
-  - name: taramux
-    orgId: 1
-  - name: tarameteo
-    orgId: 1
-  - name: tarawiki
-    orgId: 1
-
 datasources:
   - name: Alertmanager
     type: alertmanager
