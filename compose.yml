@@ -78,26 +78,6 @@ services:
           - tarapulse-blackbox-exporter
     restart: always
 
-  cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.55.1
-    volumes:
-      - /:/rootfs:ro
-      - /var/run:/var/run:ro
-      - /sys:/sys:ro
-      - /var/lib/docker/:/var/lib/docker:ro
-      - /dev/disk/:/dev/disk:ro
-    networks:
-      default:
-        aliases:
-          - tarapulse-cadvisor
-    command:
-      - '--docker_only=true'
-      - '--enable_metrics=cpu,memory,network'
-    restart: always
-    devices:
-      - /dev/kmsg
-    privileged: true
-
   frontend:
     image: ghcr.io/taradix/tarapulse-frontend:${IMAGE_TAG:-dev}
     build: frontend
@@ -196,39 +176,13 @@ services:
       - '-nginx.scrape-uri=http://tarapulse-nginx:8080/nginx_status'
     restart: always
 
-  node-exporter:
-    image: prom/node-exporter:v1.13.1
-    volumes:
-      - /proc:/host/proc:ro
-      - /sys:/host/sys:ro
-      - /:/host:ro,rslave
-    networks:
-      default:
-        aliases:
-          - tarapulse-node-exporter
-    command:
-      - '--path.rootfs=/host'
-      - '--path.procfs=/host/proc'
-      - '--path.sysfs=/host/sys'
-      - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|run)($|/)"
-      - "--collector.filesystem.fs-types-exclude=^(sysfs|proc|auto|cgroup.*|tmpfs|devpts|nsfs|overlay)$"
-    restart: always
-    pid: host
-    uts: host
-
   prometheus:
     image: prom/prometheus:v3.17.0
     volumes:
       - ./prometheus:/etc/prometheus:ro
       - prometheus-data:/prometheus
     networks:
-      taralists:
-      taramail:
-      taramux:
-      tarameteo:
-      taramid:
-      tararchive:
-      tarawiki:
+      taraprobe:
       default:
         aliases:
           - tarapulse-prometheus
@@ -268,7 +222,7 @@ networks:
   tarameteo:
   taramid:
   taramux:
-  tararchive:
+  taraprobe:
   tarawiki:
 
 volumes:

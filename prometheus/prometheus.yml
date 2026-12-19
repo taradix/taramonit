@@ -52,95 +52,27 @@ scrape_configs:
       - target_label: __address__
         replacement: tarapulse-blackbox-exporter:9115
 
-  - job_name: 'cadvisor'
-    static_configs:
-      - targets: ['tarapulse-cadvisor:8080']
-
-  # On its own host (the Jetson), so reached over the LAN instead of a Docker network.
-  - job_name: 'federate-tarachat'
+  - job_name: 'federate-taraprobe-bender'
     honor_labels: true
     metrics_path: '/federate'
     params:
       'match[]':
-        - '{job=~"blackbox-.*|jetson|nginx|node"}'
-        - 'up'
+        - '{job=~".+"}'
     static_configs:
-      - targets: ['192.168.86.20:9090']
+      - targets: ['taraprobe-prometheus:9090']
 
-  - job_name: 'federate-taralists'
+  - job_name: 'federate-taraprobe-nibbler'
     honor_labels: true
     metrics_path: '/federate'
     params:
       'match[]':
-        - '{job=~"blackbox-.*|nginx"}'
-        - 'pg_up'
-        - 'up'
+        - '{job=~".+"}'
     static_configs:
-      - targets: ['taralists-prometheus:9090']
-
-  - job_name: 'federate-taramid'
-    honor_labels: true
-    metrics_path: '/federate'
-    params:
-      'match[]':
-        - '{job=~"blackbox-.*|nginx"}'
-        - 'pg_up'
-        - 'up'
-    static_configs:
-      - targets: ['taramid-prometheus:9090']
-
-  - job_name: 'federate-taramail'
-    honor_labels: true
-    metrics_path: '/federate'
-    params:
-      'match[]':
-        - '{job=~"blackbox-.*|dovecot|rspamd|postfix"}'
-        - 'dovecot_build_info'
-        - 'rspamd_info'
-        - 'mysql_up'
-        - 'up'
-    static_configs:
-      - targets: ['taramail-prometheus:9090']
-
-  - job_name: 'federate-tarameteo'
-    honor_labels: true
-    metrics_path: '/federate'
-    params:
-      'match[]':
-        - '{job=~"api|blackbox-.*|nginx"}'
-        - 'up'
-    static_configs:
-      - targets: ['tarameteo-prometheus:9090']
-
-  - job_name: 'federate-tararchive'
-    honor_labels: true
-    metrics_path: '/federate'
-    params:
-      'match[]':
-        - '{job="borg"}'
-    static_configs:
-      - targets: ['tararchive-prometheus:9090']
-        labels:
-          host: bender
-
-  - job_name: 'federate-tarawiki'
-    honor_labels: true
-    metrics_path: '/federate'
-    params:
-      'match[]':
-        - '{job=~"blackbox-.*"}'
-        - 'pg_up'
-        - 'up'
-    static_configs:
-      - targets: ['tarawiki-prometheus:9090']
+      - targets: ['192.168.86.20:9091']
 
   - job_name: 'nginx'
     static_configs:
       - targets: ['tarapulse-nginx-exporter:9113']
-
-  - job_name: 'node'
-    static_configs:
-      - targets: ['tarapulse-node-exporter:9100']
 
 rule_files:
   - /etc/prometheus/rules/*.yml

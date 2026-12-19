@@ -5,7 +5,9 @@ TaraPulse
    :target: https://github.com/taradix/tarapulse/actions/workflows/test.yml
    :alt: Test
 
-Service monitoring with status page and alerts.
+Monitoring hub with status page, dashboards and alerts. It federates the
+`taraprobe <https://github.com/taradix/taraprobe>`_ of each host, as decided in
+`docs/adr/0001-a-probe-per-host.rst <docs/adr/0001-a-probe-per-host.rst>`_.
 
 Setup
 -----
