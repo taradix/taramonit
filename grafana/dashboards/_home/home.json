@@ -4,7 +4,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "tarachat-prometheus"
+        "uid": "tarapulse-prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -86,7 +86,7 @@
       "pluginVersion": "12.4.0",
       "targets": [
         {
-          "expr": "up",
+          "expr": "up{cluster=\"chat\"}",
           "format": "table",
           "instant": true,
           "refId": "A"
@@ -118,7 +118,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "taralists-prometheus"
+        "uid": "tarapulse-prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -200,7 +200,7 @@
       "pluginVersion": "12.4.0",
       "targets": [
         {
-          "expr": "up",
+          "expr": "up{cluster=\"lists\"}",
           "format": "table",
           "instant": true,
           "refId": "A"
@@ -232,7 +232,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "taramail-prometheus"
+        "uid": "tarapulse-prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -314,7 +314,7 @@
       "pluginVersion": "12.4.0",
       "targets": [
         {
-          "expr": "{__name__=~\"up|mysql_up|nginx_up|postfix_up|redis_up\"}",
+          "expr": "{__name__=~\"up|mysql_up|nginx_up|postfix_up|redis_up\", cluster=\"mail\"}",
           "format": "table",
           "instant": true,
           "refId": "A"
@@ -346,7 +346,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "tarameteo-prometheus"
+        "uid": "tarapulse-prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -428,7 +428,7 @@
       "pluginVersion": "12.4.0",
       "targets": [
         {
-          "expr": "up",
+          "expr": "up{cluster=\"meteo\"}",
           "format": "table",
           "instant": true,
           "refId": "A"
@@ -460,7 +460,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "tarawiki-prometheus"
+        "uid": "tarapulse-prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -542,7 +542,7 @@
       "pluginVersion": "12.4.0",
       "targets": [
         {
-          "expr": "up",
+          "expr": "up{cluster=\"wiki\"}",
           "format": "table",
           "instant": true,
           "refId": "A"
@@ -689,7 +689,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "taramail-prometheus"
+        "uid": "tarapulse-prometheus"
       },
       "fieldConfig": {
         "defaults": {

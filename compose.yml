@@ -109,12 +109,7 @@ services:
       - GF_SERVER_ENFORCE_DOMAIN=true
       - GF_USERS_DEFAULT_THEME=light
     networks:
-      taralists:
-      taramail:
-      taramux:
-      tarameteo:
       taramid:
-      tarawiki:
       default:
         aliases:
           - tarapulse-grafana
@@ -217,9 +212,7 @@ services:
 networks:
   default:
     driver: bridge
-  taralists:
   taramail:
-  tarameteo:
   taramid:
   taramux:
   taraprobe:
